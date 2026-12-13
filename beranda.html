@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pengumuman Regu Utama KOMPAS 2026 - Gudep BJ Habibie SMPN 20 Kendari</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Nunito', sans-serif;
+      color: #4A3B47;
+      background-color: #FFFDF9;
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(255, 214, 229, 0.55) 0%, transparent 32%),
+        radial-gradient(circle at 88% 15%, rgba(212, 240, 255, 0.6) 0%, transparent 34%),
+        radial-gradient(circle at 82% 85%, rgba(201, 245, 227, 0.55) 0%, transparent 34%),
+        radial-gradient(circle at 15% 82%, rgba(230, 220, 255, 0.55) 0%, transparent 32%);
+      min-height: 100vh;
+    }
+    h1, h2, h3, .font-fredoka { font-family: 'Fredoka', sans-serif; }
+    .card-pastel {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border: 3px solid #F3E8F5;
+      box-shadow: 0 12px 28px -8px rgba(139, 108, 232, 0.14), 0 4px 0 #EFE3F2;
+      border-radius: 28px;
+    }
+    .btn-bubbly { transition: all 0.16s cubic-bezier(0.34, 1.56, 0.64, 1); border-bottom-width: 4px; }
+    .btn-bubbly:hover { transform: translateY(-2px); }
+    .btn-bubbly:active { transform: translateY(2px); border-bottom-width: 2px; }
+    @keyframes popIn { 0% { opacity: 0; transform: scale(0.88) translateY(12px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
+    .animate-pop { animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+  </style>
+</head>
+<body class="selection:bg-pink-200 selection:text-pink-900 flex flex-col min-h-screen">
+  <header class="sticky top-0 z-30 bg-white/85 backdrop-blur-md border-b-2 border-pink-100">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-center sm:justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-pink-200 via-purple-200 to-sky-200 border-2 border-white shadow-sm flex items-center justify-center">
+          <span class="text-xl">⚜️</span>
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="font-fredoka font-bold text-lg text-purple-900 leading-tight">KOMPAS 2026</span>
+            <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-[#C9F5E3] text-emerald-800">RESMI</span>
+          </div>
+          <p class="text-xs font-bold text-pink-600/90">Gudep BJ Habibie (09.005–09.006) • SMPN 20 Kendari</p>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main class="flex-grow max-w-2xl w-full mx-auto px-4 pt-8 pb-12">
+    <div class="text-center mb-7">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3C4] border-2 border-amber-200 text-amber-800 font-extrabold text-xs mb-4 shadow-sm">
+        <span>✨</span> PENGUMUMAN SELEKSI REGU UTAMA <span>✨</span>
+      </div>
+      <h1 class="font-fredoka text-3xl sm:text-4xl font-bold text-purple-950 tracking-tight">Cek Kelulusan Regu Utama</h1>
+      <p class="text-sm sm:text-base font-semibold text-purple-700/80 mt-1.5">Gugus Depan BJ Habibie (09.005–09.006) • Pangkalan SMP Negeri 20 Kendari</p>
+    </div>
+    <div class="card-pastel p-5 sm:p-7 relative">
+      <label for="searchNameInput" class="block font-fredoka text-base sm:text-lg font-semibold text-purple-900 mb-2">Ketik Nama Lengkap Kamu di Sini 👇</label>
+      <div class="relative">
+        <div class="flex flex-col sm:flex-row gap-3">
+          <div class="relative flex-1">
+            <input type="text" id="searchNameInput" autocomplete="off" placeholder="Ketik nama lengkap kamu..." class="w-full px-4 py-3.5 pl-11 rounded-2xl bg-pink-50/60 border-2 border-pink-200 focus:border-purple-400 focus:bg-white focus:outline-none font-bold text-purple-950 text-base transition" />
+            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-lg">🔍</span>
+          </div>
+          <button onclick="checkParticipantStatus()" class="btn-bubbly px-6 py-3.5 rounded-2xl bg-gradient-to-r from-[#FF85B3] to-[#A78BFA] text-white border-purple-700/30 font-fredoka font-semibold text-base sm:text-lg shadow-md">🎉 CEK HASIL</button>
+        </div>
+        <div id="autocompleteBox" class="hidden absolute left-0 right-0 mt-2 bg-white border-2 border-purple-200 rounded-2xl shadow-xl z-20 max-h-60 overflow-y-auto divide-y divide-pink-50"></div>
+      </div>
+    </div>
+    <div id="resultContainer" class="mt-6 hidden"></div>
+  </main>
+  <footer class="max-w-4xl mx-auto px-4 pb-8 text-center">
+    <p class="text-xs font-bold text-purple-700/80">© 2026 Gugus Depan BJ Habibie (09.005–09.006) • Pangkalan SMP Negeri 20 Kendari 🌸</p>
+  </footer>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    let participants = [
+  {
+    "id": "p1",
+    "squad": "Clover (Putri)",
+    "role": "Pemimpin Regu (Pinru)",
+    "name": "Afika Ramadhani",
+    "kelas": "VIII B",
+    "status": "tidak_lolos",
+    "code": 1
+  },
+  {
+    "kelas": "VIII F",
+    "role": "Wakil Pinru (Wapinru)",
+    "squad": "Clover (Putri)",
+    "name": "Ayrha Diani Putri",
+    "id": "p2",
+    "status": "tidak_lolos",
+    "code": 2
+  },
+  {
+    "code": 3,
+    "status": "tidak_lolos",
+    "name": "Diah Nur Adita",
+    "squad": "Clover (Putri)",
+    "kelas": "VIII F",
+    "role": "Anggota Inti",
+    "id": "p3"
+  },
+  {
+    "name": "Sarah Ladogu",
+    "status": "tidak_lolos",
+    "squad": "Clover (Putri)",
+    "code": 4,
+    "id": "p4",
+    "role": "Anggota Inti",
+    "kelas": "VIII F"
+  },
+  {
+    "role": "Anggota Inti",
+    "kelas": "VIII B",
+    "id": "p5",
+    "squad": "Clover (Putri)",
+    "name": "Putri Maharani",
+    "status": "tidak_lolos",
+    "code": 5
+  },
+  {
+    "kelas": "VIII A",
+    "role": "Anggota Inti",
+    "id": "p6",
+    "name": "Almaira Aisyah Farhana",
+    "squad": "Clover (Putri)",
+    "status": "tidak_lolos",
+    "code": 6
+  },
+  {
+    "squad": "Clover (Putri)",
+    "status": "tidak_lolos",
+    "role": "Anggota Inti",
+    "kelas": "VIII F",
+    "name": "Asmaullhusna",
+    "code": 7,
+    "id": "p7"
+  },
+  {
+    "id": "p8",
+    "kelas": "VIII A",
+    "role": "Anggota Inti",
+    "code": 8,
+    "squad": "Clover (Putri)",
+    "name": "Anisa Zahiya Putri",
+    "status": "tidak_lolos"
+  },
+  {
+    "role": "Anggota Tambahan / Cadangan",
+    "status": "tidak_lolos",
+    "squad": "Clover (Putri)",
+    "id": "p9",
+    "kelas": "VIII E",
+    "name": "Nurafrida Maylan Cahyani",
+    "code": 9
+  },
+  {
+    "name": "Lidya Caylani Tandi",
+    "status": "tidak_lolos",
+    "code": 10,
+    "squad": "Clover (Putri)",
+    "role": "Anggota Tambahan / Cadangan",
+    "kelas": "VIII A",
+    "id": "p10"
+  },
+  {
+    "name": "Muhammad Naufal Putra Pradipta",
+    "code": 1,
+    "kelas": "VIII A",
+    "id": "p11",
+    "role": "Pemimpin Regu (Pinru)",
+    "squad": "Laba Laba Jawa (Putra)",
+    "status": "tidak_lolos"
+  },
+  {
+    "code": 2,
+    "name": "Muh Zulfian",
+    "id": "p12",
+    "status": "tidak_lolos",
+    "kelas": "VIII B",
+    "role": "Wakil Pinru (Wapinru)",
+    "squad": "Laba Laba Jawa (Putra)"
+  },
+  {
+    "kelas": "VIII A",
+    "role": "Anggota Inti",
+    "code": 3,
+    "id": "p13",
+    "squad": "Laba Laba Jawa (Putra)",
+    "status": "tidak_lolos",
+    "name": "Nauval Dzaky"
+  },
+  {
+    "name": "Muh Reyhan Al Hikmah",
+    "id": "p14",
+    "kelas": "VIII C",
+    "code": 4,
+    "role": "Anggota Inti",
+    "squad": "Laba Laba Jawa (Putra)",
+    "status": "tidak_lolos"
+  },
+  {
+    "name": "Naufal Tamim Nabiha",
+    "status": "tidak_lolos",
+    "squad": "Laba Laba Jawa (Putra)",
+    "id": "p15",
+    "code": 5,
+    "role": "Anggota Inti",
+    "kelas": "VIII B"
+  },
+  {
+    "code": 6,
+    "name": "Muh Alfa Ar Rajab",
+    "squad": "Laba Laba Jawa (Putra)",
+    "id": "p16",
+    "status": "tidak_lolos",
+    "role": "Anggota Inti",
+    "kelas": "VIII C"
+  },
+  {
+    "id": "p17",
+    "code": 7,
+    "name": "Apqory Alusman Putra Dhia Ulhaq",
+    "kelas": "VIII A",
+    "role": "Anggota Inti",
+    "squad": "Laba Laba Jawa (Putra)",
+    "status": "tidak_lolos"
+  },
+  {
+    "code": 8,
+    "id": "p18",
+    "name": "Al-Fatihah Rayyan Dharmawan",
+    "status": "tidak_lolos",
+    "kelas": "VII E",
+    "role": "Anggota Inti",
+    "squad": "Laba Laba Jawa (Putra)"
+  },
+  {
+    "id": "p19",
+    "squad": "Elang Jawa (Putra)",
+    "role": "Pemimpin Regu (Pinru)",
+    "status": "tidak_lolos",
+    "kelas": "VIII C",
+    "code": 1,
+    "name": "Rafif Dzaikra Nasution"
+  },
+  {
+    "id": "p20",
+    "role": "Wakil Pinru (Wapinru)",
+    "kelas": "VII B",
+    "status": "tidak_lolos",
+    "name": "Salman Al-Faris",
+    "squad": "Elang Jawa (Putra)",
+    "code": 2
+  },
+  {
+    "status": "tidak_lolos",
+    "squad": "Elang Jawa (Putra)",
+    "id": "p21",
+    "role": "Anggota Inti",
+    "code": 3,
+    "kelas": "VIII C",
+    "name": "Muh Farid Assyauqie"
+  },
+  {
+    "code": 4,
+    "name": "Muh Rifqi Arya Ardana",
+    "id": "p22",
+    "kelas": "VIII D",
+    "status": "tidak_lolos",
+    "role": "Anggota Inti",
+    "squad": "Elang Jawa (Putra)"
+  },
+  {
+    "kelas": "VIII D",
+    "status": "tidak_lolos",
+    "role": "Anggota Inti",
+    "code": 5,
+    "squad": "Elang Jawa (Putra)",
+    "id": "p23",
+    "name": "Wahyu Al-Faruq"
+  },
+  {
+    "name": "Andi Aditya",
+    "status": "tidak_lolos",
+    "squad": "Elang Jawa (Putra)",
+    "code": 6,
+    "id": "p24",
+    "role": "Anggota Inti",
+    "kelas": "VII E"
+  },
+  {
+    "id": "p25",
+    "kelas": "VIII F",
+    "role": "Anggota Inti",
+    "squad": "Elang Jawa (Putra)",
+    "code": 7,
+    "status": "tidak_lolos",
+    "name": "Muh Abyan Faeyza"
+  },
+  {
+    "name": "Ainul Shafiq",
+    "code": 8,
+    "squad": "Elang Jawa (Putra)",
+    "status": "tidak_lolos",
+    "id": "p26",
+    "role": "Anggota Inti",
+    "kelas": "IX G"
+  },
+  {
+    "code": 1,
+    "name": "Almayra Afhina Basith",
+    "status": "tidak_lolos",
+    "id": "p27",
+    "kelas": "VIII E",
+    "role": "Pemimpin Regu (Pinru)",
+    "squad": "Alstroemeria (Putri)"
+  },
+  {
+    "name": "Zahiroh Fathiyaturrohmah I",
+    "squad": "Alstroemeria (Putri)",
+    "code": 2,
+    "status": "tidak_lolos",
+    "role": "Wakil Pinru (Wapinru)",
+    "kelas": "VIII B",
+    "id": "p28"
+  },
+  {
+    "status": "tidak_lolos",
+    "squad": "Alstroemeria (Putri)",
+    "role": "Anggota Inti",
+    "kelas": "VII C",
+    "name": "Kanza Rohana Saranani",
+    "code": 3,
+    "id": "p29"
+  },
+  {
+    "id": "p30",
+    "status": "tidak_lolos",
+    "code": 4,
+    "name": "Hafsah Auliya",
+    "squad": "Alstroemeria (Putri)",
+    "role": "Anggota Inti",
+    "kelas": "VIII B"
+  },
+  {
+    "code": 5,
+    "status": "tidak_lolos",
+    "squad": "Alstroemeria (Putri)",
+    "name": "Khatifa Janna Zahiran",
+    "id": "p31",
+    "role": "Anggota Inti",
+    "kelas": "VIII B"
+  },
+  {
+    "code": 6,
+    "name": "Ni Kadek Adinda Larasati",
+    "kelas": "VIII A",
+    "id": "p32",
+    "role": "Anggota Inti",
+    "squad": "Alstroemeria (Putri)",
+    "status": "tidak_lolos"
+  },
+  {
+    "status": "tidak_lolos",
+    "squad": "Alstroemeria (Putri)",
+    "role": "Anggota Inti",
+    "code": 7,
+    "kelas": "VII C",
+    "id": "p33",
+    "name": "Aqila Aurora Unggu"
+  },
+  {
+    "squad": "Alstroemeria (Putri)",
+    "role": "Anggota Inti",
+    "code": 8,
+    "status": "tidak_lolos",
+    "kelas": "VIII E",
+    "id": "p34",
+    "name": "Revalina"
+  },
+  {
+    "squad": "Matahari (Putri)",
+    "role": "Pemimpin Regu (Pinru)",
+    "code": 1,
+    "status": "tidak_lolos",
+    "kelas": "VIII D",
+    "id": "p35",
+    "name": "RANI RAHMAWATI"
+  },
+  {
+    "kelas": "VIII B",
+    "role": "Wakil Pinru (Wapinru)",
+    "squad": "Matahari (Putri)",
+    "name": "VEZWA CITRA RAHAYU",
+    "status": "tidak_lolos",
+    "id": "p36",
+    "code": 2
+  },
+  {
+    "status": "tidak_lolos",
+    "squad": "Matahari (Putri)",
+    "role": "Anggota Inti",
+    "id": "p37",
+    "kelas": "VIII F",
+    "code": 3,
+    "name": "APRILLIA"
+  },
+  {
+    "status": "tidak_lolos",
+    "id": "p38",
+    "squad": "Matahari (Putri)",
+    "role": "Anggota Inti",
+    "code": 4,
+    "kelas": "VIII F",
+    "name": "SITTI GHALDA SYADZA"
+  },
+  {
+    "kelas": "VIII F",
+    "role": "Anggota Inti",
+    "status": "tidak_lolos",
+    "squad": "Matahari (Putri)",
+    "id": "p39",
+    "name": "ZELIKA PURNAMA YISARO",
+    "code": 5
+  },
+  {
+    "role": "Anggota Inti",
+    "kelas": "VIII F",
+    "status": "tidak_lolos",
+    "id": "p40",
+    "squad": "Matahari (Putri)",
+    "name": "NAZWA ASTARI",
+    "code": 6
+  },
+  {
+    "kelas": "IX A",
+    "status": "tidak_lolos",
+    "role": "Anggota Inti",
+    "id": "p41",
+    "code": 7,
+    "squad": "Matahari (Putri)",
+    "name": "AQILA DWIRESTU DRISTIYANI"
+  },
+  {
+    "squad": "Matahari (Putri)",
+    "role": "Anggota Inti",
+    "status": "tidak_lolos",
+    "kelas": "IX A",
+    "name": "AYU RESKY ANGGRAENI",
+    "code": 8,
+    "id": "p42"
+  },
+  {
+    "name": "MUH. ANDRIS SAKTIAWAN",
+    "code": 1,
+    "squad": "CENDRAWASIH (Putra)",
+    "role": "Pemimpin Regu (Pinru)",
+    "status": "tidak_lolos",
+    "kelas": "VIII A",
+    "id": "p43"
+  },
+  {
+    "status": "tidak_lolos",
+    "squad": "CENDRAWASIH (Putra)",
+    "role": "Wakil Pinru (Wapinru)",
+    "kelas": "VIII F",
+    "name": "MUHAMMAD FAISAL",
+    "code": 2,
+    "id": "p44"
+  },
+  {
+    "name": "BAHTIAR MALIK IBRAHIM",
+    "code": 3,
+    "kelas": "VIII E",
+    "role": "Anggota Inti",
+    "id": "p45",
+    "squad": "CENDRAWASIH (Putra)",
+    "status": "tidak_lolos"
+  },
+  {
+    "role": "Anggota Inti",
+    "kelas": "VIII E",
+    "id": "p46",
+    "name": "ABDUL RASYID",
+    "squad": "CENDRAWASIH (Putra)",
+    "status": "tidak_lolos",
+    "code": 4
+  },
+  {
+    "code": 5,
+    "name": "DAFAR ALI",
+    "id": "p47",
+    "status": "tidak_lolos",
+    "kelas": "VIII E",
+    "role": "Anggota Inti",
+    "squad": "CENDRAWASIH (Putra)"
+  },
+  {
+    "kelas": "VIII E",
+    "role": "Anggota Inti",
+    "id": "p48",
+    "code": 6,
+    "squad": "CENDRAWASIH (Putra)",
+    "status": "tidak_lolos",
+    "name": "FAHMI BACHTIAR"
+  },
+  {
+    "id": "p49",
+    "code": 7,
+    "name": "HAIKAL FAIZ",
+    "kelas": "VIII E",
+    "role": "Anggota Inti",
+    "status": "tidak_lolos",
+    "squad": "CENDRAWASIH (Putra)"
+  },
+  {
+    "name": "MUH. ASYAM BASRI",
+    "status": "tidak_lolos",
+    "id": "p50",
+    "squad": "CENDRAWASIH (Putra)",
+    "code": 8,
+    "role": "Anggota Inti",
+    "kelas": "VIII E"
+  },
+  {
+    "code": 1,
+    "name": "AFIFA KAHIRUNISA",
+    "id": "p51",
+    "kelas": "VII A",
+    "status": "tidak_lolos",
+    "role": "Pemimpin Regu (Pinru)",
+    "squad": "Anggrek (Putri)"
+  },
+  {
+    "status": "tidak_lolos",
+    "squad": "Anggrek (Putri)",
+    "role": "Wakil Pinru (Wapinru)",
+    "kelas": "VII D",
+    "id": "p52",
+    "name": "RANI RAHMAT",
+    "code": 2
+  },
+  {
+    "role": "Anggota Inti",
+    "kelas": "VII A",
+    "status": "tidak_lolos",
+    "id": "p53",
+    "name": "ELVIRA SABRIANI",
+    "squad": "Anggrek (Putri)",
+    "code": 3
+  },
+  {
+    "status": "tidak_lolos",
+    "code": 4,
+    "name": "BILQIS SALDABILA",
+    "id": "p54",
+    "squad": "Anggrek (Putri)",
+    "role": "Anggota Inti",
+    "kelas": "VII B"
+  },
+  {
+    "name": "AFNAN ASYAFANI",
+    "code": 5,
+    "kelas": "VII A",
+    "role": "Anggota Inti",
+    "id": "p55",
+    "squad": "Anggrek (Putri)",
+    "status": "tidak_lolos"
+  },
+  {
+    "squad": "Anggrek (Putri)",
+    "role": "Anggota Inti",
+    "id": "p56",
+    "status": "tidak_lolos",
+    "kelas": "VII A",
+    "name": "ANIQ CAHYA DEWI",
+    "code": 6
+  },
+  {
+    "code": 7,
+    "id": "p57",
+    "name": "ARKILA DWINATA",
+    "kelas": "VII A",
+    "status": "tidak_lolos",
+    "role": "Anggota Inti",
+    "squad": "Anggrek (Putri)"
+  },
+  {
+    "squad": "Anggrek (Putri)",
+    "role": "Anggota Inti",
+    "id": "p58",
+    "status": "tidak_lolos",
+    "kelas": "VII D",
+    "code": 8,
+    "name": "NURUL SYAFAATIN"
+  },
+  {
+    "kelas": "VII F",
+    "status": "tidak_lolos",
+    "role": "Anggota Tambahan / Cadangan",
+    "code": 9,
+    "id": "p59",
+    "squad": "Anggrek (Putri)",
+    "name": "NUR AQILA MUTIARA"
+  },
+  {
+    "squad": "Anggrek (Putri)",
+    "role": "Anggota Tambahan / Cadangan",
+    "code": 10,
+    "status": "tidak_lolos",
+    "kelas": "VII E",
+    "id": "p60",
+    "name": "NAZIHAN FARANI HIDAYAT"
+  },
+  {
+    "name": "RAISA AZAHRA ODE",
+    "status": "tidak_lolos",
+    "squad": "Anggrek (Putri)",
+    "id": "p61",
+    "code": 11,
+    "role": "Anggota Tambahan / Cadangan",
+    "kelas": "VII C"
+  },
+  {
+    "status": "tidak_lolos",
+    "id": "p62",
+    "squad": "Raflesia (Putri)",
+    "role": "Pemimpin Regu (Pinru)",
+    "code": 1,
+    "kelas": "VIII A",
+    "name": "Meinanda Cahyani R"
+  },
+  {
+    "kelas": "VIII B",
+    "role": "Wakil Pinru (Wapinru)",
+    "squad": "Raflesia (Putri)",
+    "name": "Kimora Syilania A",
+    "status": "tidak_lolos",
+    "code": 2,
+    "id": "p63"
+  },
+  {
+    "status": "tidak_lolos",
+    "squad": "Raflesia (Putri)",
+    "role": "Anggota Inti",
+    "code": 3,
+    "kelas": "VIII A",
+    "id": "p64",
+    "name": "Tasya Destianty"
+  },
+  {
+    "name": "Putri",
+    "kelas": "VIII A",
+    "code": 4,
+    "status": "tidak_lolos",
+    "id": "p65",
+    "role": "Anggota Inti",
+    "squad": "Raflesia (Putri)"
+  },
+  {
+    "name": "Masni Lamiri",
+    "squad": "Raflesia (Putri)",
+    "id": "p66",
+    "code": 5,
+    "role": "Anggota Inti",
+    "status": "tidak_lolos",
+    "kelas": "VIII A"
+  },
+  {
+    "code": 6,
+    "name": "Anisa Fauziyah",
+    "kelas": "VIII F",
+    "status": "tidak_lolos",
+    "id": "p67",
+    "squad": "Raflesia (Putri)",
+    "role": "Anggota Inti"
+  },
+  {
+    "id": "p68",
+    "name": "Ratu Kinara",
+    "kelas": "VII B",
+    "code": 7,
+    "role": "Anggota Inti",
+    "squad": "Raflesia (Putri)",
+    "status": "tidak_lolos"
+  },
+  {
+    "status": "tidak_lolos",
+    "squad": "Raflesia (Putri)",
+    "role": "Anggota Inti",
+    "code": 8,
+    "kelas": "IX F",
+    "id": "p69",
+    "name": "Andi Nurul Afiqah"
+  },
+  {
+    "name": "Suyanti",
+    "status": "tidak_lolos",
+    "squad": "Raflesia (Putri)",
+    "code": 9,
+    "role": "Anggota Tambahan / Cadangan",
+    "kelas": "IX G",
+    "id": "p70"
+  },
+  {
+    "name": "MUH.REZKY AZ ZAHAQ RAMADHAN",
+    "code": 1,
+    "kelas": "VIII F",
+    "status": "tidak_lolos",
+    "role": "Pemimpin Regu (Pinru)",
+    "squad": "Rubah Merah (Putra)",
+    "id": "p71"
+  },
+  {
+    "status": "tidak_lolos",
+    "id": "p72",
+    "squad": "Rubah Merah (Putra)",
+    "role": "Wakil Pinru (Wapinru)",
+    "kelas": "VIII F",
+    "code": 2,
+    "name": "ARYA"
+  },
+  {
+    "squad": "Rubah Merah (Putra)",
+    "role": "Anggota Inti",
+    "code": 3,
+    "status": "tidak_lolos",
+    "kelas": "VIII F",
+    "name": "IBNU MAOULA NURCHOLIS",
+    "id": "p73"
+  },
+  {
+    "role": "Anggota Inti",
+    "kelas": "VIII D",
+    "id": "p74",
+    "squad": "Rubah Merah (Putra)",
+    "name": "JAWSYAN KHABIR",
+    "status": "tidak_lolos",
+    "code": 4
+  },
+  {
+    "status": "tidak_lolos",
+    "squad": "Rubah Merah (Putra)",
+    "role": "Anggota Inti",
+    "id": "p75",
+    "code": 5,
+    "kelas": "VIII D",
+    "name": "SYAHRUL RAMADHAN"
+  },
+  {
+    "role": "Anggota Inti",
+    "kelas": "VIII B",
+    "id": "p76",
+    "squad": "Rubah Merah (Putra)",
+    "name": "ZEVALDI KHAZIN AL KHABIR",
+    "status": "tidak_lolos",
+    "code": 6
+  },
+  {
+    "role": "Anggota Inti",
+    "kelas": "VIII F",
+    "status": "tidak_lolos",
+    "id": "p77",
+    "squad": "Rubah Merah (Putra)",
+    "name": "NAUFAL SYKHIR",
+    "code": 7
+  },
+  {
+    "name": "NAUFAL HADY JUNIOR",
+    "id": "p78",
+    "squad": "Rubah Merah (Putra)",
+    "code": 8,
+    "role": "Anggota Inti",
+    "status": "tidak_lolos",
+    "kelas": "VIII F"
+  },
+  {
+    "kelas": "VII C",
+    "role": "Pemimpin Regu (Pinru)",
+    "status": "tidak_lolos",
+    "squad": "BETE BETE SCOUTS (Putra)",
+    "id": "p79",
+    "name": "Muhamad fatih arajab",
+    "code": 1
+  },
+  {
+    "name": "Laode muhamad afdal",
+    "kelas": "VII D",
+    "code": 2,
+    "status": "tidak_lolos",
+    "role": "Wakil Pinru (Wapinru)",
+    "squad": "BETE BETE SCOUTS (Putra)",
+    "id": "p80"
+  },
+  {
+    "code": 3,
+    "name": "Rahmat agus syawal bhelona",
+    "id": "p81",
+    "kelas": "VII A",
+    "status": "tidak_lolos",
+    "role": "Anggota Inti",
+    "squad": "BETE BETE SCOUTS (Putra)"
+  },
+  {
+    "kelas": "VII C",
+    "status": "tidak_lolos",
+    "role": "Anggota Inti",
+    "code": 4,
+    "squad": "BETE BETE SCOUTS (Putra)",
+    "id": "p82",
+    "name": "Laode dean alki arafah"
+  },
+  {
+    "code": 5,
+    "status": "tidak_lolos",
+    "name": "Andi Sultan",
+    "squad": "BETE BETE SCOUTS (Putra)",
+    "id": "p83",
+    "kelas": "VII F",
+    "role": "Anggota Inti"
+  },
+  {
+    "name": "Muhamad fahrul",
+    "id": "p84",
+    "kelas": "VII F",
+    "status": "tidak_lolos",
+    "code": 6,
+    "role": "Anggota Inti",
+    "squad": "BETE BETE SCOUTS (Putra)"
+  },
+  {
+    "status": "tidak_lolos",
+    "squad": "BETE BETE SCOUTS (Putra)",
+    "id": "p85",
+    "role": "Anggota Inti",
+    "kelas": "VII A",
+    "code": 7,
+    "name": "Muhamad azan al zikron"
+  },
+  {
+    "name": "Fadlan",
+    "id": "p86",
+    "kelas": "VII F",
+    "code": 8,
+    "role": "Anggota Inti",
+    "squad": "BETE BETE SCOUTS (Putra)",
+    "status": "tidak_lolos"
+  },
+  {
+    "status": "tidak_lolos",
+    "squad": "EMPESA (Putra)",
+    "role": "Pemimpin Regu (Pinru)",
+    "id": "p87",
+    "code": 1,
+    "kelas": "VIII E",
+    "name": "SATRIA WARDHANA"
+  },
+  {
+    "code": 2,
+    "status": "tidak_lolos",
+    "name": "MUHAMMAD ANDI ALBAR",
+    "id": "p88",
+    "squad": "EMPESA (Putra)",
+    "role": "Wakil Pinru (Wapinru)",
+    "kelas": "VIII F"
+  },
+  {
+    "squad": "EMPESA (Putra)",
+    "role": "Anggota Inti",
+    "id": "p89",
+    "name": "MUHAMMAD AZHAR",
+    "kelas": "VIII F",
+    "status": "tidak_lolos",
+    "code": 3
+  },
+  {
+    "role": "Anggota Inti",
+    "squad": "EMPESA (Putra)",
+    "id": "p90",
+    "status": "tidak_lolos",
+    "kelas": "VIII C",
+    "name": "MUHAMMAD HAIKAL",
+    "code": 4
+  },
+  {
+    "name": "MUHAMMAD ASLAM MUSTAQIM",
+    "kelas": "VII F",
+    "code": 5,
+    "role": "Anggota Inti",
+    "squad": "EMPESA (Putra)",
+    "status": "tidak_lolos",
+    "id": "p91"
+  },
+  {
+    "kelas": "VII B",
+    "role": "Anggota Inti",
+    "status": "tidak_lolos",
+    "id": "p92",
+    "squad": "EMPESA (Putra)",
+    "name": "MUHAMMAD SAMI YUSUF",
+    "code": 6
+  },
+  {
+    "squad": "EMPESA (Putra)",
+    "status": "tidak_lolos",
+    "role": "Anggota Inti",
+    "kelas": "VIII E",
+    "name": "AFAN NUR MAJID",
+    "code": 7,
+    "id": "p93"
+  },
+  {
+    "squad": "EMPESA (Putra)",
+    "role": "Anggota Inti",
+    "kelas": "VIII F",
+    "status": "tidak_lolos",
+    "id": "p94",
+    "name": "ARDINATA PRABOWO",
+    "code": 8
+  },
+  {
+    "id": "p95",
+    "code": 9,
+    "name": "TOLHAH",
+    "kelas": "IX B",
+    "status": "tidak_lolos",
+    "role": "Anggota Tambahan / Cadangan",
+    "squad": "EMPESA (Putra)"
+  }
+];
+    let selectedParticipantId = null;
+
+    const firebaseConfig = {"apiKey":"AIzaSyDJXjbja3zlIg40AnIwwmYx-__r9Nhk4ps","authDomain":"kompas-2026-kendari.firebaseapp.com","projectId":"kompas-2026-kendari","storageBucket":"kompas-2026-kendari.firebasestorage.app","messagingSenderId":"808388616304","appId":"1:808388616304:web:0c7d2d51b15fcd20a394b5"};
+    try {
+      const app = initializeApp(firebaseConfig);
+      const auth = getAuth(app);
+      const db = getFirestore(app);
+      signInAnonymously(auth).then(() => {
+        const ref = doc(db, "artifacts", "kompas-2026-kendari", "public", "data", "kompas2026_selection", "master_list");
+        onSnapshot(ref, (snap) => {
+          if (snap.exists() && Array.isArray(snap.data().participants)) {
+            participants = snap.data().participants;
+            if (selectedParticipantId) {
+              const cur = participants.find(x => x.id === selectedParticipantId);
+              if (cur) renderResult(cur, false);
+            }
+          }
+        });
+      }).catch(() => {});
+    } catch (e) {}
+
+    const searchInput = document.getElementById("searchNameInput");
+    const autoBox = document.getElementById("autocompleteBox");
+    function escapeHTML(str) { const d = document.createElement("div"); d.textContent = String(str || ""); return d.innerHTML; }
+    searchInput.addEventListener("input", () => {
+      const q = searchInput.value.trim().toLowerCase();
+      if (!q) { autoBox.classList.add("hidden"); return; }
+      const matches = participants.filter(p => p.name.toLowerCase().includes(q) || p.squad.toLowerCase().includes(q)).slice(0, 8);
+      autoBox.innerHTML = matches.length ? matches.map(p => '<button type="button" onclick="selectSuggestion(\'' + p.id + '\')" class="w-full text-left px-4 py-2.5 hover:bg-pink-50 flex justify-between items-center"><div><p class="font-bold text-sm text-purple-950">' + escapeHTML(p.name) + '</p><p class="text-xs font-semibold text-purple-500">Kelas ' + escapeHTML(p.kelas) + ' • Regu ' + escapeHTML(p.squad) + '</p></div><span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-purple-100 text-purple-700">Pilih</span></button>').join("") : '<div class="px-4 py-3 text-xs font-bold text-purple-400">Nama tidak ditemukan...</div>';
+      autoBox.classList.remove("hidden");
+    });
+    window.selectSuggestion = function(id) {
+      const p = participants.find(x => x.id === id);
+      if (!p) return;
+      searchInput.value = p.name;
+      autoBox.classList.add("hidden");
+      selectedParticipantId = p.id;
+      renderResult(p, true);
+    };
+    window.checkParticipantStatus = function() {
+      const q = searchInput.value.trim().toLowerCase();
+      autoBox.classList.add("hidden");
+      if (!q) return;
+      const found = participants.find(p => p.name.toLowerCase() === q) || participants.find(p => p.name.toLowerCase().includes(q));
+      const c = document.getElementById("resultContainer");
+      c.classList.remove("hidden");
+      if (!found) {
+        selectedParticipantId = null;
+        c.innerHTML = '<div class="card-pastel p-6 text-center bg-amber-50/70 animate-pop"><div class="text-5xl mb-2">🧐</div><h3 class="font-fredoka text-xl font-bold text-amber-900">Nama Tidak Ditemukan</h3><p class="text-sm font-semibold text-amber-800 mt-1">Pastikan ejaan nama sesuai data registrasi regu KOMPAS 2026.</p></div>';
+        return;
+      }
+      selectedParticipantId = found.id;
+      renderResult(found, true);
+    };
+    function renderResult(p, celebrate = true) {
+      const c = document.getElementById("resultContainer");
+      c.classList.remove("hidden");
+      if (p.status === "lolos") {
+        if (celebrate && typeof confetti === "function") confetti({ particleCount: 85, spread: 70, origin: { y: 0.65 } });
+        c.innerHTML = '<div class="rounded-[30px] p-6 sm:p-8 text-center bg-gradient-to-br from-[#C9F5E3] via-[#E8FFF5] to-[#FFF3C4] border-4 border-emerald-300 shadow-xl animate-pop"><div class="text-5xl mb-3">🎉🥳✨</div><h2 class="font-fredoka text-xl sm:text-2xl font-bold text-emerald-900 uppercase">SELAMAT ' + escapeHTML(p.name) + ' KAMU LOLOS SELEKSI REGU UTAMA SILAHKAN KUNJUNGI PANITIA SAAT KAMU MENERIMA NOTIF INI</h2><div class="mt-4 bg-white/90 rounded-2xl p-4 border-2 border-emerald-200 max-w-md mx-auto"><p class="font-fredoka text-lg font-bold text-purple-950">' + escapeHTML(p.name) + '</p><p class="text-xs font-extrabold text-purple-700 mt-1">Kelas ' + escapeHTML(p.kelas) + ' • Regu ' + escapeHTML(p.squad) + '</p></div></div>';
+      } else {
+        c.innerHTML = '<div class="rounded-[30px] p-6 sm:p-8 text-center bg-gradient-to-br from-[#FFD6E5] via-[#FFF0F6] to-[#E6DCFF] border-4 border-pink-300 shadow-xl animate-pop"><div class="text-5xl mb-2">🌸💪✨</div><h2 class="font-fredoka text-xl sm:text-2xl font-bold text-pink-900">MOHON MAAF, ANDA BELUM LOLOS KE REGU UTAMA</h2><div class="mt-4 bg-white/90 rounded-2xl p-4 border-2 border-pink-200 max-w-md mx-auto"><p class="font-fredoka text-lg font-bold text-purple-950">' + escapeHTML(p.name) + '</p><p class="text-xs font-extrabold text-purple-700 mt-1">Kelas ' + escapeHTML(p.kelas) + ' • Regu ' + escapeHTML(p.squad) + '</p></div><p class="text-xs font-bold text-pink-800 mt-3">Tetap semangat berlatih dan berkarya di Pramuka Gudep BJ Habibie! 🌟</p></div>';
+      }
+    }
+  </script>
+</body>
+</html>

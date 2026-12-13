@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Halaman Administrator KOMPAS 2026 - Gudep BJ Habibie SMPN 20 Kendari</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pastel-pink: #FFD6E5;
+      --pastel-pink-dark: #FF85B3;
+      --pastel-mint: #C9F5E3;
+      --pastel-mint-dark: #38B287;
+      --pastel-lavender: #E6DCFF;
+      --pastel-lavender-dark: #8B6CE8;
+      --pastel-sky: #D4F0FF;
+      --pastel-sky-dark: #45A3E5;
+      --pastel-butter: #FFF3C4;
+      --pastel-butter-dark: #E6A817;
+      --cream-bg: #FFFDF9;
+      --cocoa-text: #4A3B47;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      color: var(--cocoa-text);
+      background-color: var(--cream-bg);
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(255, 214, 229, 0.55) 0%, transparent 32%),
+        radial-gradient(circle at 88% 15%, rgba(212, 240, 255, 0.6) 0%, transparent 34%),
+        radial-gradient(circle at 82% 85%, rgba(201, 245, 227, 0.55) 0%, transparent 34%),
+        radial-gradient(circle at 15% 82%, rgba(230, 220, 255, 0.55) 0%, transparent 32%);
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, .font-fredoka {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    .card-pastel {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border: 3px solid #F3E8F5;
+      box-shadow: 0 12px 28px -8px rgba(139, 108, 232, 0.14), 0 4px 0 #EFE3F2;
+      border-radius: 28px;
+    }
+
+    .btn-bubbly {
+      transition: all 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
+      border-bottom-width: 4px;
+    }
+    .btn-bubbly:hover {
+      transform: translateY(-2px);
+    }
+    .btn-bubbly:active {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.88) translateY(12px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop {
+      animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #FFF5FA; }
+    ::-webkit-scrollbar-thumb { background: #E3C9EC; border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: #CFA9DE; }
+  </style>
+</head>
+<body class="selection:bg-pink-200 selection:text-pink-900 flex flex-col min-h-screen">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-30 bg-white/85 backdrop-blur-md border-b-2 border-pink-100">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand / Emblem -->
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-pink-200 via-purple-200 to-sky-200 border-2 border-white shadow-sm flex items-center justify-center">
+          <svg class="w-7 h-7 text-purple-700" viewBox="0 0 64 64" fill="none">
+            <circle cx="32" cy="32" r="28" fill="#FFF3C4" stroke="#E6A817" stroke-width="3"/>
+            <path d="M32 13C29 19 26 23 26 28C26 31.3 28.7 34 32 34C35.3 34 38 31.3 38 28C38 23 35 19 32 13Z" fill="#38B287"/>
+            <path d="M23 35C18 35 15 39 16 43C17 47 23 47 28 43L32 40L36 43C41 47 47 47 48 43C49 39 46 35 41 35H23Z" fill="#FF85B3"/>
+            <rect x="30" y="34" width="4" height="17" rx="2" fill="#8B6CE8"/>
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="font-fredoka font-bold text-lg text-purple-900 leading-tight">KOMPAS 2026</span>
+            <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-purple-100 text-purple-800">ADMINISTRATOR</span>
+          </div>
+          <p class="text-xs font-bold text-pink-600/90">Gudep BJ Habibie (09.005–09.006) • SMPN 20 Kendari</p>
+        </div>
+      </div>
+
+      <!-- Cloud Status & Logout -->
+      <div class="flex items-center gap-2.5">
+        <span id="cloudStatusBadge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold text-xs">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Menghubungkan Cloud...
+        </span>
+        <button id="btnLogoutHeader" onclick="logoutAdmin()" class="hidden btn-bubbly px-3.5 py-2 rounded-2xl bg-rose-100 hover:bg-rose-200 text-rose-800 border-rose-300 font-bold text-xs">
+          Keluar Admin
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== VIEW 1: LOGIN ADMINISTRATOR ==================== -->
+  <section id="viewAdminLogin" class="flex-grow max-w-md w-full mx-auto px-4 pt-12 pb-16">
+    <div class="card-pastel p-6 sm:p-8 text-center animate-pop">
+      <div class="w-16 h-16 mx-auto mb-4 rounded-3xl bg-purple-100 border-2 border-purple-200 flex items-center justify-center text-3xl shadow-sm">
+        🔐
+      </div>
+      <h1 class="font-fredoka text-2xl sm:text-3xl font-bold text-purple-950">Login Administrator</h1>
+      <p class="text-xs sm:text-sm font-semibold text-purple-600 mt-1 mb-6">
+        Masuk untuk menetapkan kelulusan Regu Utama KOMPAS 2026
+      </p>
+
+      <form onsubmit="handleAdminLogin(event)" class="space-y-4 text-left">
+        <div>
+          <label for="adminPasswordInput" class="block text-xs font-extrabold uppercase tracking-wider text-purple-800 mb-1.5">
+            Kode Akses Panitia
+          </label>
+          <input
+            type="password"
+            id="adminPasswordInput"
+            required
+            placeholder="Masukkan kode akses..."
+            class="w-full px-4 py-3 rounded-2xl bg-purple-50/70 border-2 border-purple-200 focus:border-purple-500 focus:bg-white focus:outline-none font-bold text-purple-950"
+          />
+        </div>
+        <p id="loginErrorMsg" class="hidden text-xs font-bold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2">
+          ⚠️ Kode akses salah. Silakan coba lagi.
+        </p>
+        <button type="submit" class="w-full btn-bubbly py-3 rounded-2xl bg-gradient-to-r from-purple-500 to-pink-500 text-white border-purple-700 font-fredoka font-semibold text-base shadow-md">
+          Masuk ke Dashboard Admin ✨
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ==================== VIEW 2: DASHBOARD ADMINISTRATOR ==================== -->
+  <main id="viewAdminDashboard" class="hidden flex-grow max-w-6xl w-full mx-auto px-4 pt-6 pb-16">
+    <!-- Admin Top Header -->
+    <div class="card-pastel p-5 sm:p-6 mb-6">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div>
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-100 text-purple-800 text-xs font-extrabold mb-2">
+            <span>👑</span> PANEL ADMINISTRATOR KOMPAS 2026
+          </div>
+          <h2 class="font-fredoka text-2xl sm:text-3xl font-bold text-purple-950">
+            Penetapan Kelulusan Regu Utama
+          </h2>
+          <p class="text-xs sm:text-sm font-semibold text-purple-600">
+            Perubahan status otomatis tersinkron ke halaman peserta secara real-time
+          </p>
+        </div>
+
+        <!-- Bulk & Primary Action Buttons -->
+        <div class="flex flex-wrap items-center gap-2.5">
+          <button
+            onclick="openBulkConfirm('lolos')"
+            class="btn-bubbly px-4 py-2.5 rounded-2xl bg-emerald-400 hover:bg-emerald-500 text-white border-emerald-700 font-fredoka font-semibold text-sm shadow-sm flex items-center gap-1.5"
+          >
+            <span>✅</span> Loloskan Semua
+          </button>
+          <button
+            onclick="openBulkConfirm('tidak_lolos')"
+            class="btn-bubbly px-4 py-2.5 rounded-2xl bg-rose-400 hover:bg-rose-500 text-white border-rose-700 font-fredoka font-semibold text-sm shadow-sm flex items-center gap-1.5"
+          >
+            <span>❌</span> Tidak Loloskan Semua
+          </button>
+          <button
+            onclick="openAddParticipantModal()"
+            class="btn-bubbly px-4 py-2.5 rounded-2xl bg-sky-400 hover:bg-sky-500 text-white border-sky-700 font-fredoka font-semibold text-sm shadow-sm flex items-center gap-1.5"
+          >
+            <span>➕</span> Tambah Peserta
+          </button>
+          <button
+            onclick="downloadParticipantWebPage()"
+            class="btn-bubbly px-4 py-2.5 rounded-2xl bg-amber-300 hover:bg-amber-400 text-purple-950 border-amber-500 font-fredoka font-semibold text-sm shadow-sm flex items-center gap-1.5"
+            title="Unduh file beranda.html halaman beranda peserta dengan data kelulusan terbaru & pengaturan cloud"
+          >
+            <span>⬇️</span> Download Halaman Beranda (beranda.html)
+          </button>
+          <button
+            onclick="openFirebaseConfigModal()"
+            class="btn-bubbly px-4 py-2.5 rounded-2xl bg-purple-100 hover:bg-purple-200 text-purple-900 border-purple-300 font-fredoka font-semibold text-sm shadow-sm flex items-center gap-1.5"
+            title="Hubungkan database Firebase pribadi agar update otomatis muncul di HP peserta secara real-time"
+          >
+            <span>☁️</span> Koneksi Cloud
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 Pastel Stat Cards -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-5">
+        <div class="rounded-2xl p-4 bg-[#E6DCFF]/70 border-2 border-purple-200">
+          <p class="text-xs font-extrabold text-purple-700 uppercase">Total Peserta</p>
+          <p id="statTotal" class="font-fredoka text-2xl sm:text-3xl font-bold text-purple-950 mt-0.5">86</p>
+        </div>
+        <div class="rounded-2xl p-4 bg-[#C9F5E3]/80 border-2 border-emerald-200">
+          <p class="text-xs font-extrabold text-emerald-800 uppercase">Lolos Regu Utama</p>
+          <p id="statLolos" class="font-fredoka text-2xl sm:text-3xl font-bold text-emerald-950 mt-0.5">0</p>
+        </div>
+        <div class="rounded-2xl p-4 bg-[#FFD6E5]/80 border-2 border-pink-200">
+          <p class="text-xs font-extrabold text-pink-800 uppercase">Tidak Lolos</p>
+          <p id="statTidakLolos" class="font-fredoka text-2xl sm:text-3xl font-bold text-pink-950 mt-0.5">0</p>
+        </div>
+        <div class="rounded-2xl p-4 bg-[#FFF3C4]/80 border-2 border-amber-200">
+          <p class="text-xs font-extrabold text-amber-800 uppercase">Jumlah Regu</p>
+          <p id="statRegu" class="font-fredoka text-2xl sm:text-3xl font-bold text-amber-950 mt-0.5">10</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Filter & Export Toolbar -->
+    <div class="card-pastel p-4 sm:p-5 mb-5 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-2.5 flex-1">
+        <input
+          type="text"
+          id="adminSearchInput"
+          oninput="renderAdminTable()"
+          placeholder="Cari nama peserta / kelas / regu..."
+          class="px-3.5 py-2 rounded-xl bg-purple-50/70 border-2 border-purple-200 focus:border-purple-400 focus:bg-white focus:outline-none text-sm font-bold text-purple-950 flex-1 min-w-[180px]"
+        />
+        <select
+          id="adminReguFilter"
+          onchange="renderAdminTable()"
+          class="px-3.5 py-2 rounded-xl bg-pink-50/70 border-2 border-pink-200 focus:border-pink-400 focus:outline-none text-sm font-bold text-purple-950"
+        >
+          <option value="ALL">Semua Regu (10 Regu)</option>
+        </select>
+        <select
+          id="adminStatusFilter"
+          onchange="renderAdminTable()"
+          class="px-3.5 py-2 rounded-xl bg-sky-50/70 border-2 border-sky-200 focus:border-sky-400 focus:outline-none text-sm font-bold text-purple-950"
+        >
+          <option value="ALL">Semua Status</option>
+          <option value="lolos">Lolos Regu Utama</option>
+          <option value="tidak_lolos">Tidak Lolos</option>
+        </select>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="setIntiLolosDefault()" class="px-3 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs border border-amber-300">
+          ⭐ Reset Inti (Kode 1–8) Lolos
+        </button>
+        <button onclick="exportCSV()" class="px-3 py-2 rounded-xl bg-emerald-100 hover:bg-emerald-200 text-emerald-900 font-bold text-xs border border-emerald-300">
+          📊 Export CSV
+        </button>
+        <button onclick="exportJSON()" class="px-3 py-2 rounded-xl bg-purple-100 hover:bg-purple-200 text-purple-900 font-bold text-xs border border-purple-300">
+          💾 Backup JSON
+        </button>
+      </div>
+    </div>
+
+    <!-- Admin Participant Table -->
+    <div class="card-pastel overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-gradient-to-r from-purple-100 via-pink-100 to-sky-100 text-purple-950 text-xs font-extrabold uppercase tracking-wider border-b-2 border-purple-200">
+              <th class="py-3.5 px-4">No</th>
+              <th class="py-3.5 px-4">Nama Peserta</th>
+              <th class="py-3.5 px-4">Kelas</th>
+              <th class="py-3.5 px-4">Regu</th>
+              <th class="py-3.5 px-4">Jabatan</th>
+              <th class="py-3.5 px-4 text-center">Status Kelulusan</th>
+              <th class="py-3.5 px-4 text-center">Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="adminTableBody" class="divide-y divide-purple-100 text-sm font-semibold">
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== MODAL KONFIRMASI AKSI MASSAL ==================== -->
+  <div id="bulkConfirmModal" class="hidden fixed inset-0 z-50 bg-purple-950/40 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="card-pastel max-w-md w-full p-6 text-center animate-pop">
+      <div id="bulkModalIcon" class="w-16 h-16 mx-auto mb-3 rounded-3xl flex items-center justify-center text-3xl"></div>
+      <h3 id="bulkModalTitle" class="font-fredoka text-xl font-bold text-purple-950"></h3>
+      <p id="bulkModalDesc" class="text-sm font-semibold text-purple-700 mt-2 mb-6"></p>
+      <div class="flex items-center justify-center gap-3">
+        <button onclick="closeBulkConfirm()" class="btn-bubbly px-5 py-2.5 rounded-2xl bg-gray-100 hover:bg-gray-200 text-gray-700 border-gray-300 font-bold text-sm">
+          Batal
+        </button>
+        <button id="bulkModalConfirmBtn" class="btn-bubbly px-5 py-2.5 rounded-2xl text-white font-fredoka font-semibold text-sm">
+          Ya, Terapkan
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL TAMBAH / EDIT PESERTA ==================== -->
+  <div id="participantModal" class="hidden fixed inset-0 z-50 bg-purple-950/40 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="card-pastel max-w-md w-full p-6 animate-pop">
+      <h3 id="participantModalTitle" class="font-fredoka text-xl font-bold text-purple-950 mb-4">Tambah Peserta Baru</h3>
+      <form onsubmit="saveParticipantForm(event)" class="space-y-3.5">
+        <input type="hidden" id="editParticipantId" />
+        <div>
+          <label class="block text-xs font-extrabold text-purple-800 mb-1">Nama Lengkap Peserta</label>
+          <input type="text" id="formName" required class="w-full px-3.5 py-2.5 rounded-xl bg-pink-50/60 border-2 border-pink-200 focus:border-purple-400 focus:outline-none font-bold text-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-extrabold text-purple-800 mb-1">Kelas</label>
+            <input type="text" id="formClass" required placeholder="Contoh: VIII E" class="w-full px-3.5 py-2.5 rounded-xl bg-pink-50/60 border-2 border-pink-200 focus:border-purple-400 focus:outline-none font-bold text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-purple-800 mb-1">Kode Urut Regu</label>
+            <input type="number" id="formCode" min="1" max="20" value="1" required class="w-full px-3.5 py-2.5 rounded-xl bg-pink-50/60 border-2 border-pink-200 focus:border-purple-400 focus:outline-none font-bold text-sm" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-extrabold text-purple-800 mb-1">Nama Regu</label>
+          <input type="text" id="formSquad" required placeholder="Contoh: Clover (Putri)" class="w-full px-3.5 py-2.5 rounded-xl bg-pink-50/60 border-2 border-pink-200 focus:border-purple-400 focus:outline-none font-bold text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-extrabold text-purple-800 mb-1">Jabatan Regu</label>
+          <select id="formRole" class="w-full px-3.5 py-2.5 rounded-xl bg-pink-50/60 border-2 border-pink-200 focus:border-purple-400 focus:outline-none font-bold text-sm">
+            <option value="Pemimpin Regu (Pinru)">Pemimpin Regu (Pinru)</option>
+            <option value="Wakil Pinru (Wapinru)">Wakil Pinru (Wapinru)</option>
+            <option value="Anggota Inti" selected>Anggota Inti</option>
+            <option value="Anggota Tambahan / Cadangan">Anggota Tambahan / Cadangan</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-extrabold text-purple-800 mb-1">Status Kelulusan</label>
+          <select id="formStatus" class="w-full px-3.5 py-2.5 rounded-xl bg-pink-50/60 border-2 border-pink-200 focus:border-purple-400 focus:outline-none font-bold text-sm">
+            <option value="lolos">LOLOS KE REGU UTAMA</option>
+            <option value="tidak_lolos">TIDAK LOLOS</option>
+          </select>
+        </div>
+        <div class="flex justify-end gap-2 pt-3">
+          <button type="button" onclick="closeParticipantModal()" class="btn-bubbly px-4 py-2 rounded-xl bg-gray-100 text-gray-700 border-gray-300 font-bold text-xs">
+            Batal
+          </button>
+          <button type="submit" class="btn-bubbly px-5 py-2 rounded-xl bg-purple-500 text-white border-purple-700 font-fredoka font-semibold text-sm">
+            Simpan Data
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL KONFIGURASI CLOUD FIREBASE ==================== -->
+  <div id="firebaseConfigModal" class="hidden fixed inset-0 z-50 bg-purple-950/40 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="card-pastel max-w-lg w-full p-6 animate-pop">
+      <div class="flex items-center gap-2.5 mb-2">
+        <span class="text-2xl">☁️</span>
+        <h3 class="font-fredoka text-xl font-bold text-purple-950">Koneksi Cloud Real-Time (Firebase)</h3>
+      </div>
+      <p class="text-xs font-semibold text-purple-700 mb-4">
+        Tempel objek <code class="bg-purple-100 px-1.5 py-0.5 rounded text-purple-900">firebaseConfig</code> dari Firebase Console Anda agar setiap perubahan di Halaman Admin langsung otomatis berubah di HP peserta secara real-time.
+      </p>
+      <form onsubmit="saveCustomFirebaseConfig(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs font-extrabold text-purple-800 mb-1">Konfigurasi Firebase (JSON atau salinan dari Firebase Console)</label>
+          <textarea
+            id="firebaseConfigInput"
+            rows="6"
+            placeholder='{"apiKey": "AIzaSy...", "authDomain": "proyek.firebaseapp.com", "projectId": "proyek-id", "storageBucket": "...", "messagingSenderId": "...", "appId": "..."}'
+            class="w-full px-3.5 py-2.5 rounded-2xl bg-purple-50/70 border-2 border-purple-200 focus:border-purple-500 focus:bg-white focus:outline-none font-mono text-xs text-purple-950"
+          ></textarea>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+          <button type="button" onclick="clearCustomFirebaseConfig()" class="px-3.5 py-2 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 font-bold text-xs">
+            Putuskan Koneksi
+          </button>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="closeFirebaseConfigModal()" class="btn-bubbly px-4 py-2 rounded-xl bg-gray-100 text-gray-700 border-gray-300 font-bold text-xs">
+              Batal
+            </button>
+            <button type="submit" class="btn-bubbly px-5 py-2 rounded-xl bg-gradient-to-r from-purple-500 to-pink-500 text-white border-purple-700 font-fredoka font-semibold text-sm">
+              Simpan & Hubungkan ✨
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastBox" class="fixed bottom-5 right-5 z-50 hidden">
+    <div id="toastContent" class="px-4 py-3 rounded-2xl bg-purple-900 text-white font-bold text-xs sm:text-sm shadow-xl flex items-center gap-2"></div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="max-w-4xl mx-auto px-4 pb-8 text-center">
+    <div class="inline-flex items-center gap-2 bg-white/80 border-2 border-pink-100 px-5 py-2.5 rounded-full shadow-xs">
+      <p class="text-xs font-bold text-purple-700/80">
+        © 2026 Gugus Depan BJ Habibie (09.005–09.006) • Pangkalan SMP Negeri 20 Kendari 🌸
+      </p>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // ==================== DATABASE PESERTA KOMPAS 2026 (10 REGU) ====================
+    const INITIAL_PARTICIPANTS = [
+      // 1. Clover (Putri) - KMP26-7063
+      { id: "p1", code: 1, name: "Afika Ramadhani", kelas: "VIII B", squad: "Clover (Putri)", role: "Pemimpin Regu (Pinru)", status: "lolos" },
+      { id: "p2", code: 2, name: "Ayrha Diani Putri", kelas: "VIII F", squad: "Clover (Putri)", role: "Wakil Pinru (Wapinru)", status: "lolos" },
+      { id: "p3", code: 3, name: "Diah Nur Adita", kelas: "VIII F", squad: "Clover (Putri)", role: "Anggota Inti", status: "lolos" },
+      { id: "p4", code: 4, name: "Sarah Ladogu", kelas: "VIII F", squad: "Clover (Putri)", role: "Anggota Inti", status: "lolos" },
+      { id: "p5", code: 5, name: "Putri Maharani", kelas: "VIII B", squad: "Clover (Putri)", role: "Anggota Inti", status: "lolos" },
+      { id: "p6", code: 6, name: "Almaira Aisyah Farhana", kelas: "VIII A", squad: "Clover (Putri)", role: "Anggota Inti", status: "lolos" },
+      { id: "p7", code: 7, name: "Asmaullhusna", kelas: "VIII F", squad: "Clover (Putri)", role: "Anggota Inti", status: "lolos" },
+      { id: "p8", code: 8, name: "Anisa Zahiya Putri", kelas: "VIII A", squad: "Clover (Putri)", role: "Anggota Inti", status: "lolos" },
+      { id: "p9", code: 9, name: "Nurafrida Maylan Cahyani", kelas: "VIII E", squad: "Clover (Putri)", role: "Anggota Tambahan / Cadangan", status: "tidak_lolos" },
+      { id: "p10", code: 10, name: "Lidya Caylani Tandi", kelas: "VIII A", squad: "Clover (Putri)", role: "Anggota Tambahan / Cadangan", status: "tidak_lolos" },
+
+      // 2. Laba Laba Jawa (Putra) - KMP26-8788
+      { id: "p11", code: 1, name: "Muhammad Naufal Putra Pradipta", kelas: "VIII A", squad: "Laba Laba Jawa (Putra)", role: "Pemimpin Regu (Pinru)", status: "lolos" },
+      { id: "p12", code: 2, name: "Muh Zulfian", kelas: "VIII B", squad: "Laba Laba Jawa (Putra)", role: "Wakil Pinru (Wapinru)", status: "lolos" },
+      { id: "p13", code: 3, name: "Nauval Dzaky", kelas: "VIII A", squad: "Laba Laba Jawa (Putra)", role: "Anggota Inti", status: "lolos" },
+      { id: "p14", code: 4, name: "Muh Reyhan Al Hikmah", kelas: "VIII C", squad: "Laba Laba Jawa (Putra)", role: "Anggota Inti", status: "lolos" },
+      { id: "p15", code: 5, name: "Naufal Tamim Nabiha", kelas: "VIII B", squad: "Laba Laba Jawa (Putra)", role: "Anggota Inti", status: "lolos" },
+      { id: "p16", code: 6, name: "Muh Alfa Ar Rajab", kelas: "VIII C", squad: "Laba Laba Jawa (Putra)", role: "Anggota Inti", status: "lolos" },
+      { id: "p17", code: 7, name: "Apqory Alusman Putra Dhia Ulhaq", kelas: "VIII A", squad: "Laba Laba Jawa (Putra)", role: "Anggota Inti", status: "lolos" },
+      { id: "p18", code: 8, name: "Al-Fatihah Rayyan Dharmawan", kelas: "VII E", squad: "Laba Laba Jawa (Putra)", role: "Anggota Inti", status: "lolos" },
+
+      // 3. Elang Jawa (Putra) - KMP26-5007
+      { id: "p19", code: 1, name: "Rafif Dzaikra Nasution", kelas: "VIII C", squad: "Elang Jawa (Putra)", role: "Pemimpin Regu (Pinru)", status: "lolos" },
+      { id: "p20", code: 2, name: "Salman Al-Faris", kelas: "VII B", squad: "Elang Jawa (Putra)", role: "Wakil Pinru (Wapinru)", status: "lolos" },
+      { id: "p21", code: 3, name: "Muh Farid Assyauqie", kelas: "VIII C", squad: "Elang Jawa (Putra)", role: "Anggota Inti", status: "lolos" },
+      { id: "p22", code: 4, name: "Muh Rifqi Arya Ardana", kelas: "VIII D", squad: "Elang Jawa (Putra)", role: "Anggota Inti", status: "lolos" },
+      { id: "p23", code: 5, name: "Wahyu Al-Faruq", kelas: "VIII D", squad: "Elang Jawa (Putra)", role: "Anggota Inti", status: "lolos" },
+      { id: "p24", code: 6, name: "Andi Aditya", kelas: "VII E", squad: "Elang Jawa (Putra)", role: "Anggota Inti", status: "lolos" },
+      { id: "p25", code: 7, name: "Muh Abyan Faeyza", kelas: "VIII F", squad: "Elang Jawa (Putra)", role: "Anggota Inti", status: "lolos" },
+      { id: "p26", code: 8, name: "Ainul Shafiq", kelas: "IX G", squad: "Elang Jawa (Putra)", role: "Anggota Inti", status: "lolos" },
+
+      // 4. Alstroemeria (Putri) - KMP26-5642
+      { id: "p27", code: 1, name: "Almayra Afhina Basith", kelas: "VIII E", squad: "Alstroemeria (Putri)", role: "Pemimpin Regu (Pinru)", status: "lolos" },
+      { id: "p28", code: 2, name: "Zahiroh Fathiyaturrohmah I", kelas: "VIII B", squad: "Alstroemeria (Putri)", role: "Wakil Pinru (Wapinru)", status: "lolos" },
+      { id: "p29", code: 3, name: "Kanza Rohana Saranani", kelas: "VII C", squad: "Alstroemeria (Putri)", role: "Anggota Inti", status: "lolos" },
+      { id: "p30", code: 4, name: "Hafsah Auliya", kelas: "VIII B", squad: "Alstroemeria (Putri)", role: "Anggota Inti", status: "lolos" },
+      { id: "p31", code: 5, name: "Khatifa Janna Zahiran", kelas: "VIII B", squad: "Alstroemeria (Putri)", role: "Anggota Inti", status: "lolos" },
+      { id: "p32", code: 6, name: "Ni Kadek Adinda Larasati", kelas: "VIII A", squad: "Alstroemeria (Putri)", role: "Anggota Inti", status: "lolos" },
+      { id: "p33", code: 7, name: "Aqila Aurora Unggu", kelas: "VII C", squad: "Alstroemeria (Putri)", role: "Anggota Inti", status: "lolos" },
+      { id: "p34", code: 8, name: "Revalina", kelas: "VIII E", squad: "Alstroemeria (Putri)", role: "Anggota Inti", status: "lolos" },
+
+      // 5. Matahari (Putri) - KMP26-3479
+      { id: "p35", code: 1, name: "RANI RAHMAWATI", kelas: "VIII D", squad: "Matahari (Putri)", role: "Pemimpin Regu (Pinru)", status: "lolos" },
+      { id: "p36", code: 2, name: "VEZWA CITRA RAHAYU", kelas: "VIII B", squad: "Matahari (Putri)", role: "Wakil Pinru (Wapinru)", status: "lolos" },
+      { id: "p37", code: 3, name: "APRILLIA", kelas: "VIII F", squad: "Matahari (Putri)", role: "Anggota Inti", status: "lolos" },
+      { id: "p38", code: 4, name: "SITTI GHALDA SYADZA", kelas: "VIII F", squad: "Matahari (Putri)", role: "Anggota Inti", status: "lolos" },
+      { id: "p39", code: 5, name: "ZELIKA PURNAMA YISARO", kelas: "VIII F", squad: "Matahari (Putri)", role: "Anggota Inti", status: "lolos" },
+      { id: "p40", code: 6, name: "NAZWA ASTARI", kelas: "VIII F", squad: "Matahari (Putri)", role: "Anggota Inti", status: "lolos" },
+      { id: "p41", code: 7, name: "AQILA DWIRESTU DRISTIYANI", kelas: "IX A", squad: "Matahari (Putri)", role: "Anggota Inti", status: "lolos" },
+      { id: "p42", code: 8, name: "AYU RESKY ANGGRAENI", kelas: "IX A", squad: "Matahari (Putri)", role: "Anggota Inti", status: "lolos" },
+
+      // 6. CENDRAWASIH (Putra) - KMP26-3546
+      { id: "p43", code: 1, name: "MUH. ANDRIS SAKTIAWAN", kelas: "VIII A", squad: "CENDRAWASIH (Putra)", role: "Pemimpin Regu (Pinru)", status: "lolos" },
+      { id: "p44", code: 2, name: "MUHAMMAD FAISAL", kelas: "VIII F", squad: "CENDRAWASIH (Putra)", role: "Wakil Pinru (Wapinru)", status: "lolos" },
+      { id: "p45", code: 3, name: "BAHTIAR MALIK IBRAHIM", kelas: "VIII E", squad: "CENDRAWASIH (Putra)", role: "Anggota Inti", status: "lolos" },
+      { id: "p46", code: 4, name: "ABDUL RASYID", kelas: "VIII E", squad: "CENDRAWASIH (Putra)", role: "Anggota Inti", status: "lolos" },
+      { id: "p47", code: 5, name: "DAFAR ALI", kelas: "VIII E", squad: "CENDRAWASIH (Putra)", role: "Anggota Inti", status: "lolos" },
+      { id: "p48", code: 6, name: "FAHMI BACHTIAR", kelas: "VIII E", squad: "CENDRAWASIH (Putra)", role: "Anggota Inti", status: "lolos" },
+      { id: "p49", code: 7, name: "HAIKAL FAIZ", kelas: "VIII E", squad: "CENDRAWASIH (Putra)", role: "Anggota Inti", status: "lolos" },
+      { id: "p50", code: 8, name: "MUH. ASYAM BASRI", kelas: "VIII E", squad: "CENDRAWASIH (Putra)", role: "Anggota Inti", status: "lolos" },
+
+      // 7. Anggrek (Putri) - KMP26-6970
+      { id: "p51", code: 1, name: "AFIFA KAHIRUNISA", kelas: "VII A", squad: "Anggrek (Putri)", role: "Pemimpin Regu (Pinru)", status: "lolos" },
+      { id: "p52", code: 2, name: "RANI RAHMAT", kelas: "VII D", squad: "Anggrek (Putri)", role: "Wakil Pinru (Wapinru)", status: "lolos" },
+      { id: "p53", code: 3, name: "ELVIRA SABRIANI", kelas: "VII A", squad: "Anggrek (Putri)", role: "Anggota Inti", status: "lolos" },
+      { id: "p54", code: 4, name: "BILQIS SALDABILA", kelas: "VII B", squad: "Anggrek (Putri)", role: "Anggota Inti", status: "lolos" },
+      { id: "p55", code: 5, name: "AFNAN ASYAFANI", kelas: "VII A", squad: "Anggrek (Putri)", role: "Anggota Inti", status: "lolos" },
+      { id: "p56", code: 6, name: "ANIQ CAHYA DEWI", kelas: "VII A", squad: "Anggrek (Putri)", role: "Anggota Inti", status: "lolos" },
+      { id: "p57", code: 7, name: "ARKILA DWINATA", kelas: "VII A", squad: "Anggrek (Putri)", role: "Anggota Inti", status: "lolos" },
+      { id: "p58", code: 8, name: "NURUL SYAFAATIN", kelas: "VII D", squad: "Anggrek (Putri)", role: "Anggota Inti", status: "lolos" },
+      { id: "p59", code: 9, name: "NUR AQILA MUTIARA", kelas: "VII F", squad: "Anggrek (Putri)", role: "Anggota Tambahan / Cadangan", status: "tidak_lolos" },
+      { id: "p60", code: 10, name: "NAZIHAN FARANI HIDAYAT", kelas: "VII E", squad: "Anggrek (Putri)", role: "Anggota Tambahan / Cadangan", status: "tidak_lolos" },
+      { id: "p61", code: 11, name: "RAISA AZAHRA ODE", kelas: "VII C", squad: "Anggrek (Putri)", role: "Anggota Tambahan / Cadangan", status: "tidak_lolos" },
+
+      // 8. Raflesia (Putri) - KMP26-5040
+      { id: "p62", code: 1, name: "Meinanda Cahyani R", kelas: "VIII A", squad: "Raflesia (Putri)", role: "Pemimpin Regu (Pinru)", status: "lolos" },
+      { id: "p63", code: 2, name: "Kimora Syilania A", kelas: "VIII B", squad: "Raflesia (Putri)", role: "Wakil Pinru (Wapinru)", status: "lolos" },
+      { id: "p64", code: 3, name: "Tasya Destianty", kelas: "VIII A", squad: "Raflesia (Putri)", role: "Anggota Inti", status: "lolos" },
+      { id: "p65", code: 4, name: "Putri", kelas: "VIII A", squad: "Raflesia (Putri)", role: "Anggota Inti", status: "lolos" },
+      { id: "p66", code: 5, name: "Masni Lamiri", kelas: "VIII A", squad: "Raflesia (Putri)", role: "Anggota Inti", status: "lolos" },
+      { id: "p67", code: 6, name: "Anisa Fauziyah", kelas: "VIII F", squad: "Raflesia (Putri)", role: "Anggota Inti", status: "lolos" },
+      { id: "p68", code: 7, name: "Ratu Kinara", kelas: "VII B", squad: "Raflesia (Putri)", role: "Anggota Inti", status: "lolos" },
+      { id: "p69", code: 8, name: "Andi Nurul Afiqah", kelas: "IX F", squad: "Raflesia (Putri)", role: "Anggota Inti", status: "lolos" },
+      { id: "p70", code: 9, name: "Suyanti", kelas: "IX G", squad: "Raflesia (Putri)", role: "Anggota Tambahan / Cadangan", status: "tidak_lolos" },
+
+      // 9. Rubah Merah (Putra) - KMP26-3413
+      { id: "p71", code: 1, name: "MUH.REZKY AZ ZAHAQ RAMADHAN", kelas: "VIII F", squad: "Rubah Merah (Putra)", role: "Pemimpin Regu (Pinru)", status: "lolos" },
+      { id: "p72", code: 2, name: "ARYA", kelas: "VIII F", squad: "Rubah Merah (Putra)", role: "Wakil Pinru (Wapinru)", status: "lolos" },
+      { id: "p73", code: 3, name: "IBNU MAOULA NURCHOLIS", kelas: "VIII F", squad: "Rubah Merah (Putra)", role: "Anggota Inti", status: "lolos" },
+      { id: "p74", code: 4, name: "JAWSYAN KHABIR", kelas: "VIII D", squad: "Rubah Merah (Putra)", role: "Anggota Inti", status: "lolos" },
+      { id: "p75", code: 5, name: "SYAHRUL RAMADHAN", kelas: "VIII D", squad: "Rubah Merah (Putra)", role: "Anggota Inti", status: "lolos" },
+      { id: "p76", code: 6, name: "ZEVALDI KHAZIN AL KHABIR", kelas: "VIII B", squad: "Rubah Merah (Putra)", role: "Anggota Inti", status: "lolos" },
+      { id: "p77", code: 7, name: "NAUFAL SYKHIR", kelas: "VIII F", squad: "Rubah Merah (Putra)", role: "Anggota Inti", status: "lolos" },
+      { id: "p78", code: 8, name: "NAUFAL HADY JUNIOR", kelas: "VIII F", squad: "Rubah Merah (Putra)", role: "Anggota Inti", status: "lolos" },
+
+      // 10. BETE BETE SCOUTS (Putra) - KMP26-5902
+      { id: "p79", code: 1, name: "Muhamad fatih arajab", kelas: "VII C", squad: "BETE BETE SCOUTS (Putra)", role: "Pemimpin Regu (Pinru)", status: "lolos" },
+      { id: "p80", code: 2, name: "Laode muhamad afdal", kelas: "VII D", squad: "BETE BETE SCOUTS (Putra)", role: "Wakil Pinru (Wapinru)", status: "lolos" },
+      { id: "p81", code: 3, name: "Rahmat agus syawal bhelona", kelas: "VII A", squad: "BETE BETE SCOUTS (Putra)", role: "Anggota Inti", status: "lolos" },
+      { id: "p82", code: 4, name: "Laode dean alki arafah", kelas: "VII C", squad: "BETE BETE SCOUTS (Putra)", role: "Anggota Inti", status: "lolos" },
+      { id: "p83", code: 5, name: "Andi Sultan", kelas: "VII F", squad: "BETE BETE SCOUTS (Putra)", role: "Anggota Inti", status: "lolos" },
+      { id: "p84", code: 6, name: "Muhamad fahrul", kelas: "VII F", squad: "BETE BETE SCOUTS (Putra)", role: "Anggota Inti", status: "lolos" },
+      { id: "p85", code: 7, name: "Muhamad azan al zikron", kelas: "VII A", squad: "BETE BETE SCOUTS (Putra)", role: "Anggota Inti", status: "lolos" },
+      { id: "p86", code: 8, name: "Fadlan", kelas: "VII F", squad: "BETE BETE SCOUTS (Putra)", role: "Anggota Inti", status: "lolos" },
+
+      // 11. EMPESA (Putra) - KMP26-6374
+      { id: "p87", code: 1, name: "SATRIA WARDHANA", kelas: "VIII E", squad: "EMPESA (Putra)", role: "Pemimpin Regu (Pinru)", status: "lolos" },
+      { id: "p88", code: 2, name: "MUHAMMAD ANDI ALBAR", kelas: "VIII F", squad: "EMPESA (Putra)", role: "Wakil Pinru (Wapinru)", status: "lolos" },
+      { id: "p89", code: 3, name: "MUHAMMAD AZHAR", kelas: "VIII F", squad: "EMPESA (Putra)", role: "Anggota Inti", status: "lolos" },
+      { id: "p90", code: 4, name: "MUHAMMAD HAIKAL", kelas: "VIII C", squad: "EMPESA (Putra)", role: "Anggota Inti", status: "lolos" },
+      { id: "p91", code: 5, name: "MUHAMMAD ASLAM MUSTAQIM", kelas: "VII F", squad: "EMPESA (Putra)", role: "Anggota Inti", status: "lolos" },
+      { id: "p92", code: 6, name: "MUHAMMAD SAMI YUSUF", kelas: "VII B", squad: "EMPESA (Putra)", role: "Anggota Inti", status: "lolos" },
+      { id: "p93", code: 7, name: "AFAN NUR MAJID", kelas: "VIII E", squad: "EMPESA (Putra)", role: "Anggota Inti", status: "lolos" },
+      { id: "p94", code: 8, name: "ARDINATA PRABOWO", kelas: "VIII F", squad: "EMPESA (Putra)", role: "Anggota Inti", status: "lolos" },
+      { id: "p95", code: 9, name: "TOLHAH", kelas: "IX B", squad: "EMPESA (Putra)", role: "Anggota Tambahan / Cadangan", status: "tidak_lolos" }
+    ];
+
+    const ADMIN_SESSION_KEY = "kompas2026_admin_logged_in";
+    const CUSTOM_FB_KEY = "kompas2026_custom_firebase_config";
+    const DEFAULT_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyDJXjbja3zlIg40AnIwwmYx-__r9Nhk4ps",
+      authDomain: "kompas-2026-kendari.firebaseapp.com",
+      projectId: "kompas-2026-kendari",
+      storageBucket: "kompas-2026-kendari.firebasestorage.app",
+      messagingSenderId: "808388616304",
+      appId: "1:808388616304:web:0c7d2d51b15fcd20a394b5"
+    };
+    let participants = JSON.parse(JSON.stringify(INITIAL_PARTICIPANTS));
+    let pendingBulkAction = null;
+    let stateDocRef = null;
+    let currentUser = null;
+
+    function resolveFirebaseConfig() {
+      try {
+        const customRaw = localStorage.getItem(CUSTOM_FB_KEY);
+        if (customRaw) return JSON.parse(customRaw);
+      } catch (e) {}
+      if (typeof __firebase_config !== "undefined" && __firebase_config) {
+        return JSON.parse(__firebase_config);
+      }
+      return DEFAULT_FIREBASE_CONFIG;
+    }
+
+    function openFirebaseConfigModal() {
+      const modal = document.getElementById("firebaseConfigModal");
+      const textarea = document.getElementById("firebaseConfigInput");
+      if (textarea) {
+        textarea.value = JSON.stringify(resolveFirebaseConfig(), null, 2);
+      }
+      if (modal) modal.classList.remove("hidden");
+    }
+
+    function closeFirebaseConfigModal() {
+      const modal = document.getElementById("firebaseConfigModal");
+      if (modal) modal.classList.add("hidden");
+    }
+
+    function saveCustomFirebaseConfig(e) {
+      e.preventDefault();
+      const raw = document.getElementById("firebaseConfigInput").value.trim();
+      try {
+        const jsonMatch = raw.match(/\{[\s\S]*\}/);
+        if (!jsonMatch) throw new Error("Format tidak valid");
+        const parsed = Function('"use strict";return (' + jsonMatch[0] + ')')();
+        if (!parsed.apiKey || !parsed.projectId) throw new Error("apiKey atau projectId kosong");
+        localStorage.setItem(CUSTOM_FB_KEY, JSON.stringify(parsed));
+        closeFirebaseConfigModal();
+        showToast("☁️ Konfigurasi Firebase disimpan! Memuat ulang...");
+        setTimeout(() => window.location.reload(), 800);
+      } catch (err) {
+        showToast("⚠️ Format firebaseConfig tidak valid. Periksa kembali salinan kode.");
+      }
+    }
+
+    function clearCustomFirebaseConfig() {
+      localStorage.removeItem(CUSTOM_FB_KEY);
+      closeFirebaseConfigModal();
+      showToast("🔄 Koneksi dikembalikan ke konfigurasi bawaan");
+      setTimeout(() => window.location.reload(), 800);
+    }
+
+    // ==================== CLOUD REAL-TIME SYNC (FIRESTORE) ====================
+    async function initCloudSync() {
+      const badge = document.getElementById("cloudStatusBadge");
+      try {
+        const firebaseConfig = resolveFirebaseConfig();
+        const appId = firebaseConfig.projectId || (typeof __app_id !== "undefined" ? __app_id : "kompas-2026-kendari");
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+          const cred = await signInWithCustomToken(auth, __initial_auth_token);
+          currentUser = cred.user;
+        } else {
+          const cred = await signInAnonymously(auth);
+          currentUser = cred.user;
+        }
+
+        stateDocRef = doc(db, "artifacts", appId, "public", "data", "kompas2026_selection", "master_list");
+
+        onSnapshot(stateDocRef, async (snapshot) => {
+          if (snapshot.exists()) {
+            const data = snapshot.data();
+            if (data && Array.isArray(data.participants)) {
+              const existingIds = new Set(data.participants.map(p => p.id));
+              const newDefaults = INITIAL_PARTICIPANTS.filter(p => !existingIds.has(p.id));
+              participants = newDefaults.length > 0 ? [...data.participants, ...newDefaults] : data.participants;
+              populateSquadFilter();
+              updateAdminStats();
+              renderAdminTable();
+              if (newDefaults.length > 0 && currentUser) {
+                await setDoc(stateDocRef, { participants, updatedAt: Date.now() });
+              }
+            }
+          } else if (currentUser) {
+            await setDoc(stateDocRef, { participants, updatedAt: Date.now() });
+          }
+
+          if (badge) {
+            badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Cloud Real-Time Aktif`;
+          }
+        }, (err) => {
+          if (badge) {
+            badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500"></span> Periksa Rules Firestore / Auth`;
+          }
+        });
+      } catch (err) {
+        if (badge) {
+          badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500"></span> Mode Offline`;
+        }
+      }
+    }
+
+    async function saveData() {
+      updateAdminStats();
+      if (stateDocRef && currentUser) {
+        try {
+          await setDoc(stateDocRef, { participants, updatedAt: Date.now() });
+        } catch (err) {
+          showToast("⚠️ Gagal menyinkronkan ke cloud, gunakan Download HTML.");
+        }
+      }
+    }
+
+    // ==================== AUTHENTICATION & VIEW CONTROL ====================
+    function checkAuthView() {
+      const vLogin = document.getElementById("viewAdminLogin");
+      const vDash = document.getElementById("viewAdminDashboard");
+      const btnLogout = document.getElementById("btnLogoutHeader");
+      const isLoggedIn = sessionStorage.getItem(ADMIN_SESSION_KEY) === "true";
+
+      if (isLoggedIn) {
+        vLogin.classList.add("hidden");
+        vDash.classList.remove("hidden");
+        btnLogout.classList.remove("hidden");
+        populateSquadFilter();
+        updateAdminStats();
+        renderAdminTable();
+      } else {
+        vLogin.classList.remove("hidden");
+        vDash.classList.add("hidden");
+        btnLogout.classList.add("hidden");
+        document.getElementById("adminPasswordInput").focus();
+      }
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const pass = document.getElementById("adminPasswordInput").value.trim().toUpperCase();
+      const err = document.getElementById("loginErrorMsg");
+      if (pass === "KUTU123" || pass === "2026") {
+        sessionStorage.setItem(ADMIN_SESSION_KEY, "true");
+        err.classList.add("hidden");
+        document.getElementById("adminPasswordInput").value = "";
+        showToast("🎉 Berhasil masuk ke Halaman Administrator!");
+        checkAuthView();
+      } else {
+        err.classList.remove("hidden");
+      }
+    }
+
+    function logoutAdmin() {
+      sessionStorage.removeItem(ADMIN_SESSION_KEY);
+      showToast("👋 Keluar dari Halaman Administrator");
+      checkAuthView();
+    }
+
+    // ==================== TABLE & FILTERING ====================
+    function escapeHTML(str) {
+      const div = document.createElement("div");
+      div.textContent = String(str || "");
+      return div.innerHTML;
+    }
+
+    function populateSquadFilter() {
+      const sel = document.getElementById("adminReguFilter");
+      const currentVal = sel.value;
+      const squads = [...new Set(participants.map(p => p.squad))];
+      sel.innerHTML = `<option value="ALL">Semua Regu (${squads.length} Regu)</option>` +
+        squads.map(s => `<option value="${escapeHTML(s)}">${escapeHTML(s)}</option>`).join("");
+      if (squads.includes(currentVal)) sel.value = currentVal;
+    }
+
+    function updateAdminStats() {
+      const total = participants.length;
+      const lolos = participants.filter(p => p.status === "lolos").length;
+      const tidak = total - lolos;
+      const squads = new Set(participants.map(p => p.squad)).size;
+
+      document.getElementById("statTotal").textContent = total;
+      document.getElementById("statLolos").textContent = lolos;
+      document.getElementById("statTidakLolos").textContent = tidak;
+      document.getElementById("statRegu").textContent = squads;
+    }
+
+    function getFilteredParticipants() {
+      const q = (document.getElementById("adminSearchInput")?.value || "").trim().toLowerCase();
+      const regu = document.getElementById("adminReguFilter")?.value || "ALL";
+      const status = document.getElementById("adminStatusFilter")?.value || "ALL";
+
+      return participants.filter(p => {
+        const matchQ = !q || p.name.toLowerCase().includes(q) || p.kelas.toLowerCase().includes(q) || p.squad.toLowerCase().includes(q);
+        const matchRegu = regu === "ALL" || p.squad === regu;
+        const matchStatus = status === "ALL" || p.status === status;
+        return matchQ && matchRegu && matchStatus;
+      });
+    }
+
+    function renderAdminTable() {
+      const tbody = document.getElementById("adminTableBody");
+      const list = getFilteredParticipants();
+
+      if (list.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-purple-400 font-bold">Tidak ada data peserta yang sesuai filter.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = list.map((p, idx) => {
+        const isLolos = p.status === "lolos";
+        return `
+          <tr class="hover:bg-pink-50/40 transition">
+            <td class="py-3 px-4 text-purple-500 font-bold">${idx + 1}</td>
+            <td class="py-3 px-4 font-extrabold text-purple-950">${escapeHTML(p.name)}</td>
+            <td class="py-3 px-4"><span class="px-2.5 py-1 rounded-lg bg-purple-100 text-purple-800 text-xs font-extrabold">${escapeHTML(p.kelas)}</span></td>
+            <td class="py-3 px-4 text-xs font-bold text-pink-700">${escapeHTML(p.squad)}</td>
+            <td class="py-3 px-4 text-xs text-gray-600">${escapeHTML(p.role)}</td>
+            <td class="py-3 px-4 text-center">
+              <div class="inline-flex rounded-xl p-1 bg-purple-50 border border-purple-200 gap-1">
+                <button
+                  onclick="setParticipantStatus('${p.id}', 'lolos')"
+                  class="px-2.5 py-1 rounded-lg text-xs font-extrabold transition ${isLolos ? 'bg-emerald-500 text-white shadow-xs' : 'text-emerald-700 hover:bg-emerald-100'}"
+                >
+                  ✅ LOLOS
+                </button>
+                <button
+                  onclick="setParticipantStatus('${p.id}', 'tidak_lolos')"
+                  class="px-2.5 py-1 rounded-lg text-xs font-extrabold transition ${!isLolos ? 'bg-rose-500 text-white shadow-xs' : 'text-rose-700 hover:bg-rose-100'}"
+                >
+                  ❌ TIDAK
+                </button>
+              </div>
+            </td>
+            <td class="py-3 px-4 text-center">
+              <div class="inline-flex items-center gap-1">
+                <button onclick="openEditParticipantModal('${p.id}')" class="p-1.5 rounded-lg bg-sky-100 hover:bg-sky-200 text-sky-800 text-xs" title="Edit">✏️</button>
+                <button onclick="deleteParticipant('${p.id}')" class="p-1.5 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-800 text-xs" title="Hapus">🗑️</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    async function setParticipantStatus(id, status) {
+      const idx = participants.findIndex(p => p.id === id);
+      if (idx === -1) return;
+      participants[idx].status = status;
+      renderAdminTable();
+      await saveData();
+      showToast(status === "lolos" ? `✅ ${participants[idx].name} ditetapkan LOLOS` : `❌ ${participants[idx].name} ditetapkan TIDAK LOLOS`);
+    }
+
+    // ==================== BULK ACTIONS ====================
+    function openBulkConfirm(targetStatus) {
+      pendingBulkAction = targetStatus;
+      const filtered = getFilteredParticipants();
+      const modal = document.getElementById("bulkConfirmModal");
+      const icon = document.getElementById("bulkModalIcon");
+      const title = document.getElementById("bulkModalTitle");
+      const desc = document.getElementById("bulkModalDesc");
+      const btn = document.getElementById("bulkModalConfirmBtn");
+
+      if (targetStatus === "lolos") {
+        icon.className = "w-16 h-16 mx-auto mb-3 rounded-3xl bg-emerald-100 flex items-center justify-center text-3xl";
+        icon.textContent = "✅";
+        title.textContent = "Loloskan Semua Peserta?";
+        desc.textContent = `Sebanyak ${filtered.length} peserta yang sedang tampil di tabel akan ditetapkan berstatus LOLOS KE REGU UTAMA.`;
+        btn.className = "btn-bubbly px-5 py-2.5 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white border-emerald-700 font-fredoka font-semibold text-sm";
+        btn.textContent = "Ya, Loloskan Semua";
+      } else {
+        icon.className = "w-16 h-16 mx-auto mb-3 rounded-3xl bg-rose-100 flex items-center justify-center text-3xl";
+        icon.textContent = "❌";
+        title.textContent = "Tidak Loloskan Semua Peserta?";
+        desc.textContent = `Sebanyak ${filtered.length} peserta yang sedang tampil di tabel akan ditetapkan berstatus TIDAK LOLOS.`;
+        btn.className = "btn-bubbly px-5 py-2.5 rounded-2xl bg-rose-500 hover:bg-rose-600 text-white border-rose-700 font-fredoka font-semibold text-sm";
+        btn.textContent = "Ya, Tidak Loloskan Semua";
+      }
+
+      btn.onclick = executeBulkAction;
+      modal.classList.remove("hidden");
+    }
+
+    function closeBulkConfirm() {
+      document.getElementById("bulkConfirmModal").classList.add("hidden");
+      pendingBulkAction = null;
+    }
+
+    async function executeBulkAction() {
+      if (!pendingBulkAction) return;
+      const actionToApply = pendingBulkAction;
+      const filteredIds = new Set(getFilteredParticipants().map(p => p.id));
+      participants.forEach(p => {
+        if (filteredIds.has(p.id)) {
+          p.status = actionToApply;
+        }
+      });
+      closeBulkConfirm();
+      renderAdminTable();
+      await saveData();
+      showToast(actionToApply === "lolos"
+        ? `✅ Berhasil meloloskan ${filteredIds.size} peserta!`
+        : `❌ Berhasil menetapkan ${filteredIds.size} peserta tidak lolos!`);
+    }
+
+    async function setIntiLolosDefault() {
+      participants.forEach(p => {
+        p.status = p.code <= 8 ? "lolos" : "tidak_lolos";
+      });
+      renderAdminTable();
+      await saveData();
+      showToast("⭐ Status dikembalikan ke default: Anggota Inti (1–8) Lolos");
+    }
+
+    // ==================== ADD / EDIT / DELETE PARTICIPANT ====================
+    function openAddParticipantModal() {
+      document.getElementById("participantModalTitle").textContent = "Tambah Peserta Baru";
+      document.getElementById("editParticipantId").value = "";
+      document.getElementById("formName").value = "";
+      document.getElementById("formClass").value = "";
+      document.getElementById("formCode").value = "1";
+      document.getElementById("formSquad").value = "";
+      document.getElementById("formRole").value = "Anggota Inti";
+      document.getElementById("formStatus").value = "lolos";
+      document.getElementById("participantModal").classList.remove("hidden");
+    }
+
+    function openEditParticipantModal(id) {
+      const p = participants.find(item => item.id === id);
+      if (!p) return;
+      document.getElementById("participantModalTitle").textContent = "Edit Data Peserta";
+      document.getElementById("editParticipantId").value = p.id;
+      document.getElementById("formName").value = p.name;
+      document.getElementById("formClass").value = p.kelas;
+      document.getElementById("formCode").value = p.code;
+      document.getElementById("formSquad").value = p.squad;
+      document.getElementById("formRole").value = p.role;
+      document.getElementById("formStatus").value = p.status;
+      document.getElementById("participantModal").classList.remove("hidden");
+    }
+
+    function closeParticipantModal() {
+      document.getElementById("participantModal").classList.add("hidden");
+    }
+
+    async function saveParticipantForm(e) {
+      e.preventDefault();
+      const id = document.getElementById("editParticipantId").value;
+      const data = {
+        name: document.getElementById("formName").value.trim(),
+        kelas: document.getElementById("formClass").value.trim(),
+        code: parseInt(document.getElementById("formCode").value, 10) || 1,
+        squad: document.getElementById("formSquad").value.trim(),
+        role: document.getElementById("formRole").value,
+        status: document.getElementById("formStatus").value
+      };
+
+      if (id) {
+        const idx = participants.findIndex(p => p.id === id);
+        if (idx !== -1) participants[idx] = { ...participants[idx], ...data };
+        showToast("✏️ Data peserta berhasil diperbarui");
+      } else {
+        participants.unshift({ id: "p_" + Date.now(), ...data });
+        showToast("➕ Peserta baru berhasil ditambahkan");
+      }
+
+      closeParticipantModal();
+      populateSquadFilter();
+      renderAdminTable();
+      await saveData();
+    }
+
+    async function deleteParticipant(id) {
+      const p = participants.find(item => item.id === id);
+      if (!p) return;
+      participants = participants.filter(item => item.id !== id);
+      populateSquadFilter();
+      renderAdminTable();
+      await saveData();
+      showToast(`🗑️ ${p.name} dihapus dari daftar`);
+    }
+
+    // ==================== EXPORT CSV, JSON, & STANDALONE PARTICIPANT HTML ====================
+    function exportCSV() {
+      const headers = ["No", "Nama Lengkap", "Kelas", "Regu", "Jabatan", "Status Kelulusan"];
+      const rows = participants.map((p, i) => [
+        i + 1,
+        `"${p.name.replace(/"/g, '""')}"`,
+        `"${p.kelas}"`,
+        `"${p.squad}"`,
+        `"${p.role}"`,
+        p.status === "lolos" ? "LOLOS REGU UTAMA" : "TIDAK LOLOS"
+      ]);
+      const csvContent = "\uFEFF" + [headers.join(","), ...rows.map(r => r.join(","))].join("\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      triggerFileDownload(blob, "Hasil_Seleksi_Regu_Utama_KOMPAS2026.csv");
+      showToast("📊 File CSV berhasil diunduh!");
+    }
+
+    function exportJSON() {
+      const blob = new Blob([JSON.stringify(participants, null, 2)], { type: "application/json" });
+      triggerFileDownload(blob, "Backup_Kelulusan_KOMPAS2026.json");
+      showToast("💾 Backup JSON berhasil diunduh!");
+    }
+
+    function downloadParticipantWebPage() {
+      const serializedData = JSON.stringify(participants, null, 2);
+      const activeConfig = resolveFirebaseConfig();
+      const serializedConfig = activeConfig ? JSON.stringify(activeConfig) : "null";
+      const participantHtml = `<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pengumuman Regu Utama KOMPAS 2026 - Gudep BJ Habibie SMPN 20 Kendari</title>
+  <script src="https://cdn.tailwindcss.com"><\/script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"><\/script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Nunito', sans-serif;
+      color: #4A3B47;
+      background-color: #FFFDF9;
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(255, 214, 229, 0.55) 0%, transparent 32%),
+        radial-gradient(circle at 88% 15%, rgba(212, 240, 255, 0.6) 0%, transparent 34%),
+        radial-gradient(circle at 82% 85%, rgba(201, 245, 227, 0.55) 0%, transparent 34%),
+        radial-gradient(circle at 15% 82%, rgba(230, 220, 255, 0.55) 0%, transparent 32%);
+      min-height: 100vh;
+    }
+    h1, h2, h3, .font-fredoka { font-family: 'Fredoka', sans-serif; }
+    .card-pastel {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border: 3px solid #F3E8F5;
+      box-shadow: 0 12px 28px -8px rgba(139, 108, 232, 0.14), 0 4px 0 #EFE3F2;
+      border-radius: 28px;
+    }
+    .btn-bubbly { transition: all 0.16s cubic-bezier(0.34, 1.56, 0.64, 1); border-bottom-width: 4px; }
+    .btn-bubbly:hover { transform: translateY(-2px); }
+    .btn-bubbly:active { transform: translateY(2px); border-bottom-width: 2px; }
+    @keyframes popIn { 0% { opacity: 0; transform: scale(0.88) translateY(12px); } 100% { opacity: 1; transform: scale(1) translateY(0); } }
+    .animate-pop { animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+  </style>
+</head>
+<body class="selection:bg-pink-200 selection:text-pink-900 flex flex-col min-h-screen">
+  <header class="sticky top-0 z-30 bg-white/85 backdrop-blur-md border-b-2 border-pink-100">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-center sm:justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-pink-200 via-purple-200 to-sky-200 border-2 border-white shadow-sm flex items-center justify-center">
+          <span class="text-xl">⚜️</span>
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="font-fredoka font-bold text-lg text-purple-900 leading-tight">KOMPAS 2026</span>
+            <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-[#C9F5E3] text-emerald-800">RESMI</span>
+          </div>
+          <p class="text-xs font-bold text-pink-600/90">Gudep BJ Habibie (09.005–09.006) • SMPN 20 Kendari</p>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main class="flex-grow max-w-2xl w-full mx-auto px-4 pt-8 pb-12">
+    <div class="text-center mb-7">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#FFF3C4] border-2 border-amber-200 text-amber-800 font-extrabold text-xs mb-4 shadow-sm">
+        <span>✨</span> PENGUMUMAN SELEKSI REGU UTAMA <span>✨</span>
+      </div>
+      <h1 class="font-fredoka text-3xl sm:text-4xl font-bold text-purple-950 tracking-tight">Cek Kelulusan Regu Utama</h1>
+      <p class="text-sm sm:text-base font-semibold text-purple-700/80 mt-1.5">Gugus Depan BJ Habibie (09.005–09.006) • Pangkalan SMP Negeri 20 Kendari</p>
+    </div>
+    <div class="card-pastel p-5 sm:p-7 relative">
+      <label for="searchNameInput" class="block font-fredoka text-base sm:text-lg font-semibold text-purple-900 mb-2">Ketik Nama Lengkap Kamu di Sini 👇</label>
+      <div class="relative">
+        <div class="flex flex-col sm:flex-row gap-3">
+          <div class="relative flex-1">
+            <input type="text" id="searchNameInput" autocomplete="off" placeholder="Ketik nama lengkap kamu..." class="w-full px-4 py-3.5 pl-11 rounded-2xl bg-pink-50/60 border-2 border-pink-200 focus:border-purple-400 focus:bg-white focus:outline-none font-bold text-purple-950 text-base transition" />
+            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-lg">🔍</span>
+          </div>
+          <button onclick="checkParticipantStatus()" class="btn-bubbly px-6 py-3.5 rounded-2xl bg-gradient-to-r from-[#FF85B3] to-[#A78BFA] text-white border-purple-700/30 font-fredoka font-semibold text-base sm:text-lg shadow-md">🎉 CEK HASIL</button>
+        </div>
+        <div id="autocompleteBox" class="hidden absolute left-0 right-0 mt-2 bg-white border-2 border-purple-200 rounded-2xl shadow-xl z-20 max-h-60 overflow-y-auto divide-y divide-pink-50"></div>
+      </div>
+    </div>
+    <div id="resultContainer" class="mt-6 hidden"></div>
+  </main>
+  <footer class="max-w-4xl mx-auto px-4 pb-8 text-center">
+    <p class="text-xs font-bold text-purple-700/80">© 2026 Gugus Depan BJ Habibie (09.005–09.006) • Pangkalan SMP Negeri 20 Kendari 🌸</p>
+  </footer>
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    let participants = ${serializedData};
+    let selectedParticipantId = null;
+
+    const firebaseConfig = ${JSON.stringify(DEFAULT_FIREBASE_CONFIG)};
+    try {
+      const app = initializeApp(firebaseConfig);
+      const auth = getAuth(app);
+      const db = getFirestore(app);
+      signInAnonymously(auth).then(() => {
+        const ref = doc(db, "artifacts", "kompas-2026-kendari", "public", "data", "kompas2026_selection", "master_list");
+        onSnapshot(ref, (snap) => {
+          if (snap.exists() && Array.isArray(snap.data().participants)) {
+            participants = snap.data().participants;
+            if (selectedParticipantId) {
+              const cur = participants.find(x => x.id === selectedParticipantId);
+              if (cur) renderResult(cur, false);
+            }
+          }
+        });
+      }).catch(() => {});
+    } catch (e) {}
+
+    const searchInput = document.getElementById("searchNameInput");
+    const autoBox = document.getElementById("autocompleteBox");
+    function escapeHTML(str) { const d = document.createElement("div"); d.textContent = String(str || ""); return d.innerHTML; }
+    searchInput.addEventListener("input", () => {
+      const q = searchInput.value.trim().toLowerCase();
+      if (!q) { autoBox.classList.add("hidden"); return; }
+      const matches = participants.filter(p => p.name.toLowerCase().includes(q) || p.squad.toLowerCase().includes(q)).slice(0, 8);
+      autoBox.innerHTML = matches.length ? matches.map(p => '<button type="button" onclick="selectSuggestion(\\'' + p.id + '\\')" class="w-full text-left px-4 py-2.5 hover:bg-pink-50 flex justify-between items-center"><div><p class="font-bold text-sm text-purple-950">' + escapeHTML(p.name) + '</p><p class="text-xs font-semibold text-purple-500">Kelas ' + escapeHTML(p.kelas) + ' • Regu ' + escapeHTML(p.squad) + '</p></div><span class="text-xs font-extrabold px-2.5 py-1 rounded-full bg-purple-100 text-purple-700">Pilih</span></button>').join("") : '<div class="px-4 py-3 text-xs font-bold text-purple-400">Nama tidak ditemukan...</div>';
+      autoBox.classList.remove("hidden");
+    });
+    window.selectSuggestion = function(id) {
+      const p = participants.find(x => x.id === id);
+      if (!p) return;
+      searchInput.value = p.name;
+      autoBox.classList.add("hidden");
+      selectedParticipantId = p.id;
+      renderResult(p, true);
+    };
+    window.checkParticipantStatus = function() {
+      const q = searchInput.value.trim().toLowerCase();
+      autoBox.classList.add("hidden");
+      if (!q) return;
+      const found = participants.find(p => p.name.toLowerCase() === q) || participants.find(p => p.name.toLowerCase().includes(q));
+      const c = document.getElementById("resultContainer");
+      c.classList.remove("hidden");
+      if (!found) {
+        selectedParticipantId = null;
+        c.innerHTML = '<div class="card-pastel p-6 text-center bg-amber-50/70 animate-pop"><div class="text-5xl mb-2">🧐</div><h3 class="font-fredoka text-xl font-bold text-amber-900">Nama Tidak Ditemukan</h3><p class="text-sm font-semibold text-amber-800 mt-1">Pastikan ejaan nama sesuai data registrasi regu KOMPAS 2026.</p></div>';
+        return;
+      }
+      selectedParticipantId = found.id;
+      renderResult(found, true);
+    };
+    function renderResult(p, celebrate = true) {
+      const c = document.getElementById("resultContainer");
+      c.classList.remove("hidden");
+      if (p.status === "lolos") {
+        if (celebrate && typeof confetti === "function") confetti({ particleCount: 85, spread: 70, origin: { y: 0.65 } });
+        c.innerHTML = '<div class="rounded-[30px] p-6 sm:p-8 text-center bg-gradient-to-br from-[#C9F5E3] via-[#E8FFF5] to-[#FFF3C4] border-4 border-emerald-300 shadow-xl animate-pop"><div class="text-5xl mb-3">🎉🥳✨</div><h2 class="font-fredoka text-xl sm:text-2xl font-bold text-emerald-900 uppercase">SELAMAT ' + escapeHTML(p.name) + ' KAMU LOLOS SELEKSI REGU UTAMA SILAHKAN KUNJUNGI PANITIA SAAT KAMU MENERIMA NOTIF INI</h2><div class="mt-4 bg-white/90 rounded-2xl p-4 border-2 border-emerald-200 max-w-md mx-auto"><p class="font-fredoka text-lg font-bold text-purple-950">' + escapeHTML(p.name) + '</p><p class="text-xs font-extrabold text-purple-700 mt-1">Kelas ' + escapeHTML(p.kelas) + ' • Regu ' + escapeHTML(p.squad) + '</p></div></div>';
+      } else {
+        c.innerHTML = '<div class="rounded-[30px] p-6 sm:p-8 text-center bg-gradient-to-br from-[#FFD6E5] via-[#FFF0F6] to-[#E6DCFF] border-4 border-pink-300 shadow-xl animate-pop"><div class="text-5xl mb-2">🌸💪✨</div><h2 class="font-fredoka text-xl sm:text-2xl font-bold text-pink-900">MOHON MAAF, ANDA BELUM LOLOS KE REGU UTAMA</h2><div class="mt-4 bg-white/90 rounded-2xl p-4 border-2 border-pink-200 max-w-md mx-auto"><p class="font-fredoka text-lg font-bold text-purple-950">' + escapeHTML(p.name) + '</p><p class="text-xs font-extrabold text-purple-700 mt-1">Kelas ' + escapeHTML(p.kelas) + ' • Regu ' + escapeHTML(p.squad) + '</p></div><p class="text-xs font-bold text-pink-800 mt-3">Tetap semangat berlatih dan berkarya di Pramuka Gudep BJ Habibie! 🌟</p></div>';
+      }
+    }
+  <\/script>
+</body>
+</html>`;
+      const blob = new Blob([participantHtml], { type: "text/html;charset=utf-8" });
+      triggerFileDownload(blob, "beranda.html");
+      showToast("⬇️ File halaman beranda (beranda.html) berhasil didownload!");
+    }
+
+    function triggerFileDownload(blob, filename) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById("toastBox");
+      const content = document.getElementById("toastContent");
+      content.textContent = msg;
+      box.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => box.classList.add("hidden"), 3000);
+    }
+
+    // ==================== EXPOSE TO WINDOW & BOOTSTRAP ====================
+    window.handleAdminLogin = handleAdminLogin;
+    window.logoutAdmin = logoutAdmin;
+    window.renderAdminTable = renderAdminTable;
+    window.setParticipantStatus = setParticipantStatus;
+    window.openBulkConfirm = openBulkConfirm;
+    window.closeBulkConfirm = closeBulkConfirm;
+    window.executeBulkAction = executeBulkAction;
+    window.setIntiLolosDefault = setIntiLolosDefault;
+    window.openAddParticipantModal = openAddParticipantModal;
+    window.openEditParticipantModal = openEditParticipantModal;
+    window.closeParticipantModal = closeParticipantModal;
+    window.saveParticipantForm = saveParticipantForm;
+    window.deleteParticipant = deleteParticipant;
+    window.exportCSV = exportCSV;
+    window.exportJSON = exportJSON;
+    window.downloadParticipantWebPage = downloadParticipantWebPage;
+    window.openFirebaseConfigModal = openFirebaseConfigModal;
+    window.closeFirebaseConfigModal = closeFirebaseConfigModal;
+    window.saveCustomFirebaseConfig = saveCustomFirebaseConfig;
+    window.clearCustomFirebaseConfig = clearCustomFirebaseConfig;
+
+    checkAuthView();
+    initCloudSync();
+  </script>
+</body>
+</html>
